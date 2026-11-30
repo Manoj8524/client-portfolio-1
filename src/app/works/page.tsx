@@ -15,16 +15,21 @@ function WorksContent() {
   const rawCategory = searchParams.get('category');
   const [content, setContent] = useState<SiteContent>(initialContent as unknown as SiteContent);
 
-  // Sync latest updates from content store on mount
+  // Sync latest updates from content store on mount and when tab regains focus
   useEffect(() => {
-    fetch('/api/content', { cache: 'no-store' })
-      .then((res) => res.json())
-      .then((data) => {
-        if (data && data.works) {
-          setContent(data);
-        }
-      })
-      .catch(() => {});
+    const syncContent = () => {
+      fetch('/api/content', { cache: 'no-store' })
+        .then((res) => res.json())
+        .then((data) => {
+          if (data && data.works) {
+            setContent(data);
+          }
+        })
+        .catch(() => {});
+    };
+    syncContent();
+    window.addEventListener('focus', syncContent);
+    return () => window.removeEventListener('focus', syncContent);
   }, []);
 
   const { works } = content;

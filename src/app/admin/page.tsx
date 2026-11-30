@@ -3389,22 +3389,32 @@ export default function AdminPage() {
                             <input
                               type="file"
                               accept="image/*"
+                              multiple
                               className="hidden"
-                              onChange={(e) =>
-                                handleFileUpload(
-                                  e,
-                                  (url) => {
-                                    setContent((prev) => {
-                                      if (!prev) return prev;
-                                      const projects = prev.works.projects.map((p, i) =>
-                                        i === idx ? { ...p, gallery: [...(p.gallery || []), url] } : p
-                                      );
-                                      return { ...prev, works: { ...prev.works, projects } };
-                                    });
-                                  },
-                                  `work_gallery_${idx}_${Date.now()}`
-                                )
-                              }
+                              onChange={async (e) => {
+                                const files = Array.from(e.target.files || []);
+                                if (files.length === 0) return;
+                                for (const file of files) {
+                                  const formData = new FormData();
+                                  formData.append('file', file);
+                                  try {
+                                    const res = await fetch('/api/upload', { method: 'POST', body: formData });
+                                    const data = await res.json();
+                                    if (data?.ok && data?.url) {
+                                      setContent((prev) => {
+                                        if (!prev) return prev;
+                                        const projects = prev.works.projects.map((p, i) =>
+                                          i === idx ? { ...p, gallery: [...(p.gallery || []), data.url] } : p
+                                        );
+                                        return { ...prev, works: { ...prev.works, projects } };
+                                      });
+                                    }
+                                  } catch (err) {
+                                    console.error('Multi-upload error:', err);
+                                  }
+                                }
+                                e.target.value = '';
+                              }}
                             />
                           </label>
                         </div>
