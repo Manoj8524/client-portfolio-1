@@ -17,19 +17,21 @@ import {
   Flame,
 } from 'lucide-react';
 import initialContent from '@/data/siteContent.json';
+import { fetchSiteContent } from '@/lib/clientContent';
 
 export default function AboutPage() {
   const [content, setContent] = useState(initialContent);
 
   useEffect(() => {
-    fetch('/api/content')
-      .then((res) => res.json())
-      .then((data) => {
-        if (data && data.about) {
-          setContent(data);
-        }
-      })
-      .catch(() => {});
+    let active = true;
+    void fetchSiteContent().then((data) => {
+      if (active && data && data.about) {
+        setContent(data as typeof initialContent);
+      }
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
   const { about, siteSettings } = content;

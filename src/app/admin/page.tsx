@@ -28,6 +28,7 @@ import {
   ArrowUpRight,
 } from 'lucide-react';
 import type { SiteContent, ContactMessage, WorkProjectItem } from '@/lib/contentStore';
+import { fetchSiteContent, notifySiteContentUpdated } from '@/lib/clientContent';
 import { resolveCardRatio } from '@/lib/ratioUtils';
 
 type AdminTab = 'overview' | 'global' | 'home' | 'works' | 'about' | 'contact' | 'messages';
@@ -100,9 +101,10 @@ export default function AdminPage() {
   const fetchContent = async () => {
     setLoading(true);
     try {
-      const res = await fetch('/api/content');
-      const data = await res.json();
-      setContent(data);
+      const data = await fetchSiteContent({ force: true });
+      if (data) {
+        setContent(data);
+      }
     } catch (err) {
       console.error('Error fetching content:', err);
     } finally {
@@ -135,6 +137,7 @@ export default function AdminPage() {
       });
       const json = await res.json();
       if (res.ok && json.ok) {
+        notifySiteContentUpdated(content);
         setSaveSuccess(true);
         setTimeout(() => setSaveSuccess(false), 3500);
       } else {

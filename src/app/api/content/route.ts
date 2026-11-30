@@ -1,20 +1,39 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
+import crypto from 'crypto';
 import { getSiteContentAsync, updateSiteContent } from '@/lib/contentStore';
 
 const AUTH_COOKIE_NAME = 'muthu_admin_session';
 const SESSION_TOKEN = 'muthu_secure_admin_token_2026';
 
 export async function GET(req: NextRequest) {
-  // Reading headers makes this route dynamically evaluated on every request
-  const _userAgent = req.headers.get('user-agent');
+  const isFresh = req.nextUrl.searchParams.get('fresh') === '1';
+
   try {
-    const content = await getSiteContentAsync();
-    return NextResponse.json(content, {
+    const content = await getSiteContentAsync({ bypassCache: isFresh });
+    const body = JSON.stringify(content);
+    const etag = `"${crypto.createHash('sha1').update(body).digest('hex').slice(0, 16)}"`;
+
+    const cacheControl = isFresh
+      ? 'no-store, no-cache, must-revalidate, max-age=0'
+      : 'public, max-age=0, s-maxage=10, stale-while-revalidate=60';
+
+    if (!isFresh && req.headers.get('if-none-match') === etag) {
+      return new NextResponse(null, {
+        status: 304,
+        headers: {
+          ETag: etag,
+          'Cache-Control': cacheControl,
+        },
+      });
+    }
+
+    return new NextResponse(body, {
+      status: 200,
       headers: {
-        'Cache-Control': 'no-store, no-cache, must-revalidate, proxy-revalidate, max-age=0',
-        'Pragma': 'no-cache',
-        'Expires': '0',
+        'Content-Type': 'application/json; charset=utf-8',
+        ETag: etag,
+        'Cache-Control': cacheControl,
       },
     });
   } catch (err) {
@@ -49,7 +68,8 @@ export async function POST(req: NextRequest) {
     } else {
       return NextResponse.json({ ok: false, error: result.error }, { status: 500 });
     }
-  } catch (err: any) {
-    return NextResponse.json({ ok: false, error: err.message }, { status: 500 });
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'Failed to update content';
+    return NextResponse.json({ ok: false, error: message }, { status: 500 });
   }
 }

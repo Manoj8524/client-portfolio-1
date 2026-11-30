@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X, ChevronDown, Sparkles } from 'lucide-react';
 import initialContent from '@/data/siteContent.json';
+import { fetchSiteContent, subscribeSiteContent } from '@/lib/clientContent';
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -27,17 +28,23 @@ export default function Navbar() {
     setServicesDropdownOpen(false);
   }, [pathname]);
 
-  // Fetch updated content on mount
+  // Fetch updated content on mount (skip on hidden /admin routes)
   useEffect(() => {
-    fetch('/api/content')
-      .then((res) => res.json())
-      .then((data) => {
-        if (data && data.siteSettings) {
-          setContent(data);
-        }
-      })
-      .catch(() => {});
-  }, []);
+    if (pathname?.startsWith('/admin')) return;
+    let active = true;
+    void fetchSiteContent().then((data) => {
+      if (active && data) {
+        setContent(data as typeof initialContent);
+      }
+    });
+    const unsubscribe = subscribeSiteContent((data) => {
+      if (active) setContent(data as typeof initialContent);
+    });
+    return () => {
+      active = false;
+      unsubscribe();
+    };
+  }, [pathname]);
 
   // Hide on admin routes
   if (pathname?.startsWith('/admin')) {

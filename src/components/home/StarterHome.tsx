@@ -8,6 +8,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import type { SiteContent, HeroPosterItem } from '@/lib/contentStore';
 import { resolveCardRatio } from '@/lib/ratioUtils';
+import { fetchSiteContent } from '@/lib/clientContent';
 import defaultContent from '@/data/siteContent.json';
 
 interface StarterHomeProps {
@@ -21,16 +22,17 @@ export default function StarterHome({ initialData }: StarterHomeProps) {
   const watchRef = useRef<HTMLDivElement>(null);
   const galaxyContainerRef = useRef<HTMLDivElement>(null);
 
-  // Sync latest updates from content store on mount
+  // Sync latest updates from content store on mount (deduplicated)
   useEffect(() => {
-    fetch('/api/content', { cache: 'no-store' })
-      .then((res) => res.json())
-      .then((data) => {
-        if (data && data.home) {
-          setContent(data);
-        }
-      })
-      .catch(() => {});
+    let active = true;
+    void fetchSiteContent().then((data) => {
+      if (active && data && data.home) {
+        setContent(data);
+      }
+    });
+    return () => {
+      active = false;
+    };
   }, []);
 
   // Featured watch scroll parallax

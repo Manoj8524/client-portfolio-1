@@ -8,6 +8,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowUpRight, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { SiteContent, WorkProjectItem } from '@/lib/contentStore';
 import { resolveCardRatio } from '@/lib/ratioUtils';
+import { fetchSiteContent, subscribeSiteContent } from '@/lib/clientContent';
 import initialContent from '@/data/siteContent.json';
 
 function WorksContent() {
@@ -15,21 +16,27 @@ function WorksContent() {
   const rawCategory = searchParams.get('category');
   const [content, setContent] = useState<SiteContent>(initialContent as unknown as SiteContent);
 
-  // Sync latest updates from content store on mount and when tab regains focus
+  // Sync latest updates from content store on mount and throttled on tab focus
   useEffect(() => {
-    const syncContent = () => {
-      fetch('/api/content', { cache: 'no-store' })
-        .then((res) => res.json())
-        .then((data) => {
-          if (data && data.works) {
-            setContent(data);
-          }
-        })
-        .catch(() => {});
+    let active = true;
+    const syncContent = (maxAgeMs = 30_000) => {
+      void fetchSiteContent({ maxAgeMs }).then((data) => {
+        if (active && data && data.works) {
+          setContent(data);
+        }
+      });
     };
-    syncContent();
-    window.addEventListener('focus', syncContent);
-    return () => window.removeEventListener('focus', syncContent);
+    syncContent(30_000);
+    const onFocus = () => syncContent(15_000);
+    window.addEventListener('focus', onFocus);
+    const unsubscribe = subscribeSiteContent((data) => {
+      if (active && data.works) setContent(data);
+    });
+    return () => {
+      active = false;
+      window.removeEventListener('focus', onFocus);
+      unsubscribe();
+    };
   }, []);
 
   const { works } = content;

@@ -1,9 +1,11 @@
 import fs from 'fs';
 import path from 'path';
+import crypto from 'crypto';
 import { getStore } from '@netlify/blobs';
 import defaultSiteContent from '@/data/siteContent.json';
-import { supabaseAdmin, supabase } from './supabase';
+import { supabaseAdmin } from './supabase';
 import { resolveCardRatio } from './ratioUtils';
+import { getExtFromMime, saveMediaBuffer } from './mediaStore';
 
 export { resolveCardRatio };
 
@@ -205,16 +207,85 @@ export interface ContactMessage {
 
 const CONTENT_FILE_PATH = path.join(process.cwd(), 'src', 'data', 'siteContent.json');
 const MESSAGES_FILE_PATH = path.join(process.cwd(), 'src', 'data', 'contactMessages.json');
+const CONTENT_CACHE_TTL_MS = 10_000;
+const BASE64_IMAGE_REGEX = /^data:(image\/[a-zA-Z0-9+.-]+);base64,([A-Za-z0-9+/=]+)$/;
 
-// In-memory fallback cached copy
+// In-memory cached copy + TTL + in-flight deduplication
 let cachedContent: SiteContent | null = null;
+let cachedContentAt = 0;
+let inFlightContentPromise: Promise<SiteContent> | null = null;
+
+function setMemoryCache(content: SiteContent): SiteContent {
+  cachedContent = content;
+  cachedContentAt = Date.now();
+  return content;
+}
+
+export function invalidateSiteContentCache(): void {
+  cachedContent = null;
+  cachedContentAt = 0;
+}
+
+/**
+ * Recursively extracts large inline base64 data URLs into external media storage
+ * (/api/media/..., Supabase, or /uploads/...) so siteContent JSON stays tiny (~35KB).
+ */
+async function externalizeBase64Images(
+  node: unknown
+): Promise<{ value: unknown; changed: boolean }> {
+  if (typeof node === 'string') {
+    if (node.startsWith('data:image/') && node.length > 2048) {
+      const match = BASE64_IMAGE_REGEX.exec(node);
+      if (match) {
+        const mime = match[1];
+        const b64 = match[2];
+        const buffer = Buffer.from(b64, 'base64');
+        const hash = crypto.createHash('sha1').update(buffer).digest('hex').slice(0, 16);
+        const ext = getExtFromMime(mime);
+        const filename = `inline_${hash}.${ext}`;
+        const saved = await saveMediaBuffer(filename, buffer, mime);
+        if (saved) {
+          return { value: saved.url, changed: true };
+        }
+      }
+    }
+    return { value: node, changed: false };
+  }
+
+  if (Array.isArray(node)) {
+    let anyChanged = false;
+    const out = await Promise.all(
+      node.map(async (item) => {
+        const res = await externalizeBase64Images(item);
+        if (res.changed) anyChanged = true;
+        return res.value;
+      })
+    );
+    return { value: anyChanged ? out : node, changed: anyChanged };
+  }
+
+  if (node && typeof node === 'object') {
+    const obj = node as Record<string, unknown>;
+    let anyChanged = false;
+    const entries = await Promise.all(
+      Object.entries(obj).map(async ([k, v]) => {
+        const res = await externalizeBase64Images(v);
+        if (res.changed) anyChanged = true;
+        return [k, res.value] as const;
+      })
+    );
+    if (!anyChanged) return { value: node, changed: false };
+    return { value: Object.fromEntries(entries), changed: true };
+  }
+
+  return { value: node, changed: false };
+}
 
 function readFallbackContent(): SiteContent {
   try {
     if (fs.existsSync(CONTENT_FILE_PATH)) {
       const data = fs.readFileSync(CONTENT_FILE_PATH, 'utf-8');
-      cachedContent = JSON.parse(data) as SiteContent;
-      return cachedContent;
+      return setMemoryCache(JSON.parse(data) as SiteContent);
     }
   } catch (err) {
     console.error('Failed to read local fallback content:', err);
@@ -223,14 +294,58 @@ function readFallbackContent(): SiteContent {
   return defaultSiteContent as unknown as SiteContent;
 }
 
-/**
- * Fetch dynamic site content: First tries Supabase DB (table: site_content),
- * falls back to local JSON file if table does not exist or connection fails.
- */
-export async function getSiteContentAsync(): Promise<SiteContent> {
+async function persistContentToStores(merged: SiteContent): Promise<void> {
+  // 1. Save to Supabase DB (upsert into site_content) with timeout
+  if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {
+    try {
+      const timeoutPromise = new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error('Supabase upsert timeout')), 15000)
+      );
+      const upsertPromise = supabaseAdmin
+        .from('site_content')
+        .upsert(
+          {
+            id: 'current',
+            data: merged,
+            updated_at: new Date().toISOString(),
+          },
+          { onConflict: 'id' }
+        );
+
+      const { error: dbError } = await Promise.race([upsertPromise, timeoutPromise]);
+      if (dbError) {
+        console.warn('Supabase update warning (check if table exists):', dbError.message);
+      }
+    } catch (sbErr) {
+      console.warn('Supabase upsert failed/timed out:', sbErr);
+    }
+  }
+
+  // 2. Save to Netlify Blobs (works automatically in Netlify production)
+  try {
+    const store = getStore('site-content');
+    await store.setJSON('current', merged);
+  } catch {
+    // Not running on Netlify or Blobs not configured locally
+  }
+
+  // 3. Also persist locally to keep local JSON in sync
+  try {
+    const tempPath = `${CONTENT_FILE_PATH}.tmp`;
+    fs.writeFileSync(tempPath, JSON.stringify(merged, null, 2), 'utf-8');
+    fs.renameSync(tempPath, CONTENT_FILE_PATH);
+  } catch (fsErr) {
+    console.warn('Local file sync warning:', fsErr);
+  }
+}
+
+async function fetchSiteContentFromOrigin(): Promise<SiteContent> {
+  let loaded: SiteContent | null = null;
+
+  // 1. Try Supabase DB
   try {
     if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {
-      const timeoutPromise = new Promise((_, reject) =>
+      const timeoutPromise = new Promise<never>((_, reject) =>
         setTimeout(() => reject(new Error('Supabase request timeout')), 2500)
       );
       const fetchPromise = supabaseAdmin
@@ -239,36 +354,84 @@ export async function getSiteContentAsync(): Promise<SiteContent> {
         .eq('id', 'current')
         .maybeSingle();
 
-      const { data, error }: any = await Promise.race([fetchPromise, timeoutPromise]);
+      const { data, error } = await Promise.race([fetchPromise, timeoutPromise]);
 
       if (!error && data?.data) {
-        cachedContent = data.data as SiteContent;
-        return cachedContent;
+        loaded = data.data as SiteContent;
       }
     }
   } catch (err) {
     console.warn('Supabase getSiteContentAsync warning, trying Netlify Blobs / local file:', err);
   }
 
-  // 2. Try Netlify Blobs (works automatically in Netlify production without extra env vars)
-  try {
-    const store = getStore('site-content');
-    const blobTimeout = new Promise((_, reject) =>
-      setTimeout(() => reject(new Error('Netlify Blobs timeout')), 2500)
-    );
-    const blobData = await Promise.race([
-      store.get('current', { type: 'json' }),
-      blobTimeout,
-    ]);
-    if (blobData) {
-      cachedContent = blobData as SiteContent;
-      return cachedContent;
+  // 2. Try Netlify Blobs
+  if (!loaded) {
+    try {
+      const store = getStore('site-content');
+      const blobTimeout = new Promise<never>((_, reject) =>
+        setTimeout(() => reject(new Error('Netlify Blobs timeout')), 2500)
+      );
+      const blobData = await Promise.race([
+        store.get('current', { type: 'json' }) as Promise<SiteContent | null>,
+        blobTimeout,
+      ]);
+      if (blobData) {
+        loaded = blobData;
+      }
+    } catch {
+      // Not running on Netlify or Blobs not configured locally
     }
-  } catch {
-    // Not running on Netlify or Blobs not configured locally
   }
 
-  return readFallbackContent();
+  if (!loaded) {
+    return readFallbackContent();
+  }
+
+  // Auto-externalize any legacy inline base64 images so /api/content stays fast & small
+  try {
+    const cleaned = await externalizeBase64Images(loaded);
+    if (cleaned.changed) {
+      const migrated = cleaned.value as SiteContent;
+      setMemoryCache(migrated);
+      // Await persistence with a 4s cap so serverless lambdas don't freeze before saving slimmed JSON
+      await Promise.race([
+        persistContentToStores(migrated),
+        new Promise<void>((resolve) => setTimeout(resolve, 4000)),
+      ]);
+      return migrated;
+    }
+  } catch (migrateErr) {
+    console.warn('Base64 auto-externalization skipped:', migrateErr);
+  }
+
+  return setMemoryCache(loaded);
+}
+
+/**
+ * Fetch dynamic site content with in-memory TTL cache and in-flight deduplication.
+ */
+export async function getSiteContentAsync(options?: { bypassCache?: boolean }): Promise<SiteContent> {
+  const bypass = options?.bypassCache === true;
+
+  if (!bypass && cachedContent && Date.now() - cachedContentAt < CONTENT_CACHE_TTL_MS) {
+    return cachedContent;
+  }
+
+  if (!bypass && inFlightContentPromise) {
+    return inFlightContentPromise;
+  }
+
+  const promise = fetchSiteContentFromOrigin().finally(() => {
+    if (inFlightContentPromise === promise) {
+      inFlightContentPromise = null;
+    }
+  });
+
+  if (!bypass) {
+    inFlightContentPromise = promise;
+  }
+
+  return promise;
 }
 
 /**
@@ -280,12 +443,12 @@ export function getSiteContent(): SiteContent {
 }
 
 /**
- * Update site content in Supabase DB and sync to local file for resilient offline backup
+ * Update site content in Supabase DB, Netlify Blobs, and local file
  */
 export async function updateSiteContent(newContent: Partial<SiteContent>): Promise<{ ok: boolean; error?: string }> {
   try {
-    const current = await getSiteContentAsync();
-    const merged: SiteContent = {
+    const current = await getSiteContentAsync({ bypassCache: true });
+    const rawMerged: SiteContent = {
       ...current,
       ...newContent,
       siteSettings: { ...current.siteSettings, ...(newContent.siteSettings || {}) },
@@ -304,52 +467,16 @@ export async function updateSiteContent(newContent: Partial<SiteContent>): Promi
       footer: { ...current.footer, ...(newContent.footer || {}) },
     };
 
-    // 1. Save to Supabase DB (upsert into site_content) with timeout
-    if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {
-      try {
-        const timeoutPromise = new Promise((_, reject) =>
-          setTimeout(() => reject(new Error('Supabase upsert timeout')), 15000)
-        );
-        const upsertPromise = supabaseAdmin
-          .from('site_content')
-          .upsert({
-            id: 'current',
-            data: merged,
-            updated_at: new Date().toISOString(),
-          }, { onConflict: 'id' });
+    const cleaned = await externalizeBase64Images(rawMerged);
+    const merged = (cleaned.changed ? cleaned.value : rawMerged) as SiteContent;
 
-        const { error: dbError }: any = await Promise.race([upsertPromise, timeoutPromise]);
-
-        if (dbError) {
-          console.warn('Supabase update warning (check if table exists):', dbError.message);
-        }
-      } catch (sbErr) {
-        console.warn('Supabase upsert failed/timed out:', sbErr);
-      }
-    }
-
-    // 2. Save to Netlify Blobs (works automatically in Netlify production)
-    try {
-      const store = getStore('site-content');
-      await store.setJSON('current', merged);
-    } catch {
-      // Not running on Netlify or Blobs not configured locally
-    }
-
-    // 3. Also persist locally to keep local JSON in sync
-    try {
-      const tempPath = `${CONTENT_FILE_PATH}.tmp`;
-      fs.writeFileSync(tempPath, JSON.stringify(merged, null, 2), 'utf-8');
-      fs.renameSync(tempPath, CONTENT_FILE_PATH);
-    } catch (fsErr) {
-      console.warn('Local file sync warning:', fsErr);
-    }
-
-    cachedContent = merged;
+    await persistContentToStores(merged);
+    setMemoryCache(merged);
     return { ok: true };
-  } catch (err: any) {
+  } catch (err: unknown) {
+    const message = err instanceof Error ? err.message : 'Failed to update content';
     console.error('Error updating site content:', err);
-    return { ok: false, error: err.message || 'Failed to update content' };
+    return { ok: false, error: message };
   }
 }
 
@@ -360,7 +487,7 @@ export async function updateSiteContent(newContent: Partial<SiteContent>): Promi
 export async function getContactMessagesAsync(): Promise<ContactMessage[]> {
   try {
     if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {
-      const timeoutPromise = new Promise((_, reject) =>
+      const timeoutPromise = new Promise<never>((_, reject) =>
         setTimeout(() => reject(new Error('Supabase request timeout')), 2500)
       );
       const fetchPromise = supabaseAdmin
@@ -368,7 +495,7 @@ export async function getContactMessagesAsync(): Promise<ContactMessage[]> {
         .select('*')
         .order('created_at', { ascending: false });
 
-      const { data, error }: any = await Promise.race([fetchPromise, timeoutPromise]);
+      const { data, error } = await Promise.race([fetchPromise, timeoutPromise]);
 
       if (!error && Array.isArray(data)) {
         return data as ContactMessage[];
