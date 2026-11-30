@@ -5,7 +5,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight } from 'lucide-react';
+import { ArrowUpRight, X, ChevronLeft, ChevronRight } from 'lucide-react';
 import type { SiteContent, WorkProjectItem } from '@/lib/contentStore';
 import { resolveCardRatio } from '@/lib/ratioUtils';
 import initialContent from '@/data/siteContent.json';
@@ -43,6 +43,20 @@ function WorksContent() {
   };
 
   const [activeTab, setActiveTab] = useState<string>(getInitialTab);
+  const [selectedProject, setSelectedProject] = useState<WorkProjectItem | null>(null);
+  const [activeImageIdx, setActiveImageIdx] = useState(0);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (!selectedProject) return;
+      const imgs = [selectedProject.image, ...(selectedProject.gallery || [])].filter(Boolean);
+      if (e.key === 'Escape') setSelectedProject(null);
+      else if (e.key === 'ArrowRight' && imgs.length > 1) setActiveImageIdx((i) => (i + 1) % imgs.length);
+      else if (e.key === 'ArrowLeft' && imgs.length > 1) setActiveImageIdx((i) => (i - 1 + imgs.length) % imgs.length);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [selectedProject]);
 
   const scrollToCategoryTabs = (behavior: ScrollBehavior = 'smooth') => {
     const el = document.getElementById('works-category-tabs');
@@ -234,7 +248,11 @@ function WorksContent() {
                   exit={{ opacity: 0 }}
                   transition={{ duration: 0.35, delay: idx * 0.03 }}
                   style={{ aspectRatio: itemRatio }}
-                  className="group relative w-full overflow-hidden rounded-none border-b sm:border-r border-neutral-900/60 bg-neutral-950 block"
+                  onClick={() => {
+                    setSelectedProject(item);
+                    setActiveImageIdx(0);
+                  }}
+                  className="group relative w-full overflow-hidden rounded-none border-b sm:border-r border-neutral-900/60 bg-neutral-950 block cursor-pointer"
                 >
                   <div className="relative w-full h-full block overflow-hidden">
                     <Image
@@ -293,6 +311,114 @@ function WorksContent() {
           </AnimatePresence>
         </motion.div>
       </section>
+
+      {/* =========================================================================
+          PROJECT GALLERY POPUP MODAL (Works across all categories)
+          ========================================================================= */}
+      <AnimatePresence>
+        {selectedProject && (() => {
+          const modalImages = [selectedProject.image, ...(selectedProject.gallery || [])].filter(Boolean);
+          const currentImg = modalImages[activeImageIdx] || selectedProject.image;
+          return (
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setSelectedProject(null)}
+              className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col items-center justify-center p-4 sm:p-8"
+            >
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className="relative w-full max-w-5xl flex flex-col gap-4"
+              >
+                {/* Modal Header */}
+                <div className="flex items-center justify-between gap-4">
+                  <div>
+                    <p className="text-[11px] font-mono uppercase tracking-[0.25em] text-[#fec52d]">
+                      {selectedProject.category} {selectedProject.year ? `// ${selectedProject.year}` : ''}
+                    </p>
+                    <h2 className="font-horas text-xl sm:text-3xl uppercase tracking-wide text-white">
+                      {selectedProject.title}
+                    </h2>
+                    {(selectedProject.client || selectedProject.director) && (
+                      <p className="text-xs font-mono text-neutral-400 mt-0.5">
+                        {[selectedProject.client, selectedProject.director].filter(Boolean).join(' • ')}
+                      </p>
+                    )}
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setSelectedProject(null)}
+                    className="w-10 h-10 rounded-full bg-neutral-900 border border-neutral-700 hover:border-[#fec52d] text-white hover:text-[#fec52d] flex items-center justify-center transition-colors cursor-pointer shrink-0"
+                    aria-label="Close popup"
+                  >
+                    <X className="w-5 h-5" />
+                  </button>
+                </div>
+
+                {/* Main Image Viewer */}
+                <div className="relative w-full h-[60vh] sm:h-[70vh] rounded-2xl overflow-hidden bg-neutral-950 border border-neutral-800 flex items-center justify-center">
+                  <Image
+                    src={currentImg}
+                    alt={`${selectedProject.title} - ${activeImageIdx + 1}`}
+                    fill
+                    className="object-contain select-none"
+                    quality={95}
+                    unoptimized={Boolean(currentImg?.startsWith('http') || currentImg?.startsWith('data:'))}
+                  />
+
+                  {modalImages.length > 1 && (
+                    <>
+                      <button
+                        type="button"
+                        onClick={() => setActiveImageIdx((i) => (i - 1 + modalImages.length) % modalImages.length)}
+                        className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/70 border border-white/20 hover:border-[#fec52d] text-white hover:text-[#fec52d] flex items-center justify-center transition-colors cursor-pointer"
+                        aria-label="Previous image"
+                      >
+                        <ChevronLeft className="w-5 h-5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setActiveImageIdx((i) => (i + 1) % modalImages.length)}
+                        className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/70 border border-white/20 hover:border-[#fec52d] text-white hover:text-[#fec52d] flex items-center justify-center transition-colors cursor-pointer"
+                        aria-label="Next image"
+                      >
+                        <ChevronRight className="w-5 h-5" />
+                      </button>
+                    </>
+                  )}
+                </div>
+
+                {/* Thumbnail Strip */}
+                {modalImages.length > 1 && (
+                  <div className="flex items-center justify-center gap-2.5 overflow-x-auto py-1">
+                    {modalImages.map((imgUrl, mIdx) => (
+                      <button
+                        key={mIdx}
+                        type="button"
+                        onClick={() => setActiveImageIdx(mIdx)}
+                        className={`relative w-14 h-16 rounded-lg overflow-hidden border-2 transition-all cursor-pointer shrink-0 ${
+                          mIdx === activeImageIdx
+                            ? 'border-[#fec52d] scale-105'
+                            : 'border-neutral-800 opacity-60 hover:opacity-100'
+                        }`}
+                      >
+                        <Image
+                          src={imgUrl}
+                          alt={`Thumb ${mIdx + 1}`}
+                          fill
+                          className="object-cover"
+                          unoptimized={Boolean(imgUrl?.startsWith('http') || imgUrl?.startsWith('data:'))}
+                        />
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
+            </motion.div>
+          );
+        })()}
+      </AnimatePresence>
     </div>
   );
 }

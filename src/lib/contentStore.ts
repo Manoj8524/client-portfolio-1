@@ -40,6 +40,7 @@ export interface WorkProjectItem {
   category: string;
   year: string;
   image: string;
+  gallery?: string[];
   director?: string;
   client?: string;
   awards?: string;

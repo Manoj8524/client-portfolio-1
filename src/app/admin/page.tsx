@@ -3378,6 +3378,72 @@ export default function AdminPage() {
                         })()}
                       </div>
 
+                      <div className="sm:col-span-2 md:col-span-3 pt-2 border-t border-neutral-900">
+                        <div className="flex items-center justify-between mb-2">
+                          <label className="block text-[11px] font-mono uppercase tracking-wider text-neutral-400">
+                            Popup Gallery Images ({(proj.gallery || []).length})
+                          </label>
+                          <label className="px-3 py-1.5 rounded-lg bg-neutral-800 hover:bg-[#fec52d] hover:text-black text-white text-[11px] font-mono flex items-center gap-1.5 cursor-pointer transition-colors">
+                            <Upload className="w-3 h-3" />
+                            <span>+ Add Gallery Image</span>
+                            <input
+                              type="file"
+                              accept="image/*"
+                              className="hidden"
+                              onChange={(e) =>
+                                handleFileUpload(
+                                  e,
+                                  (url) => {
+                                    setContent((prev) => {
+                                      if (!prev) return prev;
+                                      const projects = prev.works.projects.map((p, i) =>
+                                        i === idx ? { ...p, gallery: [...(p.gallery || []), url] } : p
+                                      );
+                                      return { ...prev, works: { ...prev.works, projects } };
+                                    });
+                                  },
+                                  `work_gallery_${idx}_${Date.now()}`
+                                )
+                              }
+                            />
+                          </label>
+                        </div>
+
+                        {(proj.gallery || []).length > 0 && (
+                          <div className="flex flex-wrap gap-2.5 mt-2">
+                            {(proj.gallery || []).map((gUrl, gIdx) => (
+                              <div key={gIdx} className="relative w-16 h-20 rounded-lg overflow-hidden bg-neutral-900 border border-neutral-800 group">
+                                <Image
+                                  src={gUrl}
+                                  alt={`Gallery ${gIdx + 1}`}
+                                  fill
+                                  className="object-cover"
+                                  unoptimized={Boolean(gUrl?.startsWith('http') || gUrl?.startsWith('data:'))}
+                                />
+                                <button
+                                  type="button"
+                                  onClick={() => {
+                                    setContent((prev) => {
+                                      if (!prev) return prev;
+                                      const projects = prev.works.projects.map((p, i) =>
+                                        i === idx
+                                          ? { ...p, gallery: (p.gallery || []).filter((_, gi) => gi !== gIdx) }
+                                          : p
+                                      );
+                                      return { ...prev, works: { ...prev.works, projects } };
+                                    });
+                                  }}
+                                  className="absolute top-1 right-1 w-5 h-5 rounded-full bg-black/80 text-red-400 hover:text-red-300 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                                  title="Remove image"
+                                >
+                                  <Trash2 className="w-3 h-3" />
+                                </button>
+                              </div>
+                            ))}
+                          </div>
+                        )}
+                      </div>
+
                       <div className="flex items-center justify-between pt-6">
                         <label className="flex items-center gap-2 cursor-pointer text-xs font-mono uppercase text-neutral-300">
                           <input
