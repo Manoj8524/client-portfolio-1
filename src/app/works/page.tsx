@@ -5,10 +5,10 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { useSearchParams } from 'next/navigation';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ArrowUpRight, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import { ArrowUpRight, X } from 'lucide-react';
 import type { SiteContent, WorkProjectItem } from '@/lib/contentStore';
 import { resolveCardRatio } from '@/lib/ratioUtils';
-import { fetchSiteContent, subscribeSiteContent } from '@/lib/clientContent';
+import { fetchContentSection, subscribeSiteContent } from '@/lib/clientContent';
 import initialContent from '@/data/siteContent.json';
 
 function WorksContent() {
@@ -16,21 +16,23 @@ function WorksContent() {
   const rawCategory = searchParams.get('category');
   const [content, setContent] = useState<SiteContent>(initialContent as unknown as SiteContent);
 
-  // Sync latest updates from content store on mount and throttled on tab focus
+  // Sync latest works updates from scoped endpoint on mount and throttled on tab focus
   useEffect(() => {
     let active = true;
-    const syncContent = (maxAgeMs = 30_000) => {
-      void fetchSiteContent({ maxAgeMs }).then((data) => {
-        if (active && data && data.works) {
-          setContent(data);
+    const syncContent = (maxAgeMs = 10_000) => {
+      void fetchContentSection('works', { maxAgeMs }).then((data) => {
+        if (active && data?.works) {
+          setContent((prev) => ({ ...prev, works: data.works! }));
         }
       });
     };
-    syncContent(30_000);
-    const onFocus = () => syncContent(15_000);
+    syncContent(10_000);
+    const onFocus = () => syncContent(10_000);
     window.addEventListener('focus', onFocus);
     const unsubscribe = subscribeSiteContent((data) => {
-      if (active && data.works) setContent(data);
+      if (active && data.works) {
+        setContent((prev) => ({ ...prev, works: data.works! }));
+      }
     });
     return () => {
       active = false;
@@ -56,15 +58,11 @@ function WorksContent() {
 
   const [activeTab, setActiveTab] = useState<string>(getInitialTab);
   const [selectedProject, setSelectedProject] = useState<WorkProjectItem | null>(null);
-  const [activeImageIdx, setActiveImageIdx] = useState(0);
 
   useEffect(() => {
     const onKeyDown = (e: KeyboardEvent) => {
       if (!selectedProject) return;
-      const imgs = [selectedProject.image, ...(selectedProject.gallery || [])].filter(Boolean);
       if (e.key === 'Escape') setSelectedProject(null);
-      else if (e.key === 'ArrowRight' && imgs.length > 1) setActiveImageIdx((i) => (i + 1) % imgs.length);
-      else if (e.key === 'ArrowLeft' && imgs.length > 1) setActiveImageIdx((i) => (i - 1 + imgs.length) % imgs.length);
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
@@ -262,7 +260,6 @@ function WorksContent() {
                   style={{ aspectRatio: itemRatio }}
                   onClick={() => {
                     setSelectedProject(item);
-                    setActiveImageIdx(0);
                   }}
                   className="group relative w-full overflow-hidden rounded-none border-b sm:border-r border-neutral-900/60 bg-neutral-950 block cursor-pointer"
                 >
@@ -325,35 +322,37 @@ function WorksContent() {
       </section>
 
       {/* =========================================================================
-          PROJECT GALLERY POPUP MODAL (Works across all categories)
+          PROJECT GALLERY POPUP MODAL (Vertical Scroll Gallery)
           ========================================================================= */}
       <AnimatePresence>
         {selectedProject && (() => {
-          const modalImages = [selectedProject.image, ...(selectedProject.gallery || [])].filter(Boolean);
-          const currentImg = modalImages[activeImageIdx] || selectedProject.image;
+          const modalImages = Array.from(
+            new Set([selectedProject.image, ...(selectedProject.gallery || [])].filter(Boolean))
+          );
           return (
             <motion.div
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSelectedProject(null)}
-              className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col items-center justify-center p-4 sm:p-8"
+              className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col items-center justify-center p-3 sm:p-6"
             >
               <div
                 onClick={(e) => e.stopPropagation()}
-                className="relative w-full max-w-5xl flex flex-col gap-4"
+                className="relative w-full max-w-4xl max-h-[92vh] flex flex-col rounded-2xl bg-neutral-950/95 border border-neutral-800/90 overflow-hidden shadow-2xl"
               >
-                {/* Modal Header */}
-                <div className="flex items-center justify-between gap-4">
-                  <div>
+                {/* Sticky Modal Header */}
+                <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-neutral-800/80 bg-neutral-950/95 shrink-0">
+                  <div className="min-w-0">
                     <p className="text-[11px] font-mono uppercase tracking-[0.25em] text-[#fec52d]">
                       {selectedProject.category} {selectedProject.year ? `// ${selectedProject.year}` : ''}
+                      {modalImages.length > 1 ? ` • ${modalImages.length} IMAGES` : ''}
                     </p>
-                    <h2 className="font-horas text-xl sm:text-3xl uppercase tracking-wide text-white">
+                    <h2 className="font-horas text-lg sm:text-2xl uppercase tracking-wide text-white truncate">
                       {selectedProject.title}
                     </h2>
                     {(selectedProject.client || selectedProject.director) && (
-                      <p className="text-xs font-mono text-neutral-400 mt-0.5">
+                      <p className="text-xs font-mono text-neutral-400 mt-0.5 truncate">
                         {[selectedProject.client, selectedProject.director].filter(Boolean).join(' • ')}
                       </p>
                     )}
@@ -368,64 +367,26 @@ function WorksContent() {
                   </button>
                 </div>
 
-                {/* Main Image Viewer */}
-                <div className="relative w-full h-[60vh] sm:h-[70vh] rounded-2xl overflow-hidden bg-neutral-950 border border-neutral-800 flex items-center justify-center">
-                  <Image
-                    src={currentImg}
-                    alt={`${selectedProject.title} - ${activeImageIdx + 1}`}
-                    fill
-                    className="object-contain select-none"
-                    quality={95}
-                    unoptimized={Boolean(currentImg?.startsWith('http') || currentImg?.startsWith('data:'))}
-                  />
-
-                  {modalImages.length > 1 && (
-                    <>
-                      <button
-                        type="button"
-                        onClick={() => setActiveImageIdx((i) => (i - 1 + modalImages.length) % modalImages.length)}
-                        className="absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/70 border border-white/20 hover:border-[#fec52d] text-white hover:text-[#fec52d] flex items-center justify-center transition-colors cursor-pointer"
-                        aria-label="Previous image"
-                      >
-                        <ChevronLeft className="w-5 h-5" />
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setActiveImageIdx((i) => (i + 1) % modalImages.length)}
-                        className="absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-black/70 border border-white/20 hover:border-[#fec52d] text-white hover:text-[#fec52d] flex items-center justify-center transition-colors cursor-pointer"
-                        aria-label="Next image"
-                      >
-                        <ChevronRight className="w-5 h-5" />
-                      </button>
-                    </>
-                  )}
+                {/* Vertical Scrollable Image Stack */}
+                <div
+                  data-testid="works-modal-scroll"
+                  className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6 space-y-5"
+                >
+                  {modalImages.map((imgUrl, mIdx) => (
+                    <div
+                      key={`${imgUrl}-${mIdx}`}
+                      className="relative w-full rounded-xl overflow-hidden bg-black/70 border border-neutral-800/70 flex flex-col items-center"
+                    >
+                      {/* eslint-disable-next-line @next/next/no-img-element */}
+                      <img
+                        src={imgUrl}
+                        alt={`${selectedProject.title} - ${mIdx + 1}`}
+                        loading={mIdx === 0 ? 'eager' : 'lazy'}
+                        className="w-full h-auto max-h-[80vh] object-contain select-none"
+                      />
+                    </div>
+                  ))}
                 </div>
-
-                {/* Thumbnail Strip */}
-                {modalImages.length > 1 && (
-                  <div className="flex items-center justify-center gap-2.5 overflow-x-auto py-1">
-                    {modalImages.map((imgUrl, mIdx) => (
-                      <button
-                        key={mIdx}
-                        type="button"
-                        onClick={() => setActiveImageIdx(mIdx)}
-                        className={`relative w-14 h-16 rounded-lg overflow-hidden border-2 transition-all cursor-pointer shrink-0 ${
-                          mIdx === activeImageIdx
-                            ? 'border-[#fec52d] scale-105'
-                            : 'border-neutral-800 opacity-60 hover:opacity-100'
-                        }`}
-                      >
-                        <Image
-                          src={imgUrl}
-                          alt={`Thumb ${mIdx + 1}`}
-                          fill
-                          className="object-cover"
-                          unoptimized={Boolean(imgUrl?.startsWith('http') || imgUrl?.startsWith('data:'))}
-                        />
-                      </button>
-                    ))}
-                  </div>
-                )}
               </div>
             </motion.div>
           );

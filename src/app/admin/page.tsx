@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef, useCallback } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -27,8 +27,10 @@ import {
   Layers,
   ArrowUpRight,
 } from 'lucide-react';
-import type { SiteContent, ContactMessage, WorkProjectItem } from '@/lib/contentStore';
-import { fetchSiteContent, notifySiteContentUpdated } from '@/lib/clientContent';
+import type { SiteContent, ContactMessage, WorkProjectItem, ContentSectionKey } from '@/lib/contentStore';
+import { fetchContentSection, fetchSiteContent, notifySiteContentUpdated } from '@/lib/clientContent';
+import { uploadAdminImage } from '@/lib/imageUpload';
+import defaultSiteContent from '@/data/siteContent.json';
 import { resolveCardRatio } from '@/lib/ratioUtils';
 
 type AdminTab = 'overview' | 'global' | 'home' | 'works' | 'about' | 'contact' | 'messages';
@@ -47,6 +49,8 @@ export default function AdminPage() {
   const [saveError, setSaveError] = useState('');
   const [uploadingField, setUploadingField] = useState<string | null>(null);
   const [adminWorksCategory, setAdminWorksCategory] = useState<string>('ALL');
+  const [sectionLoading, setSectionLoading] = useState<boolean>(false);
+  const loadedSectionsRef = useRef<Set<string>>(new Set());
 
   // Check auth & fetch initial data
   useEffect(() => {
@@ -98,12 +102,57 @@ export default function AdminPage() {
     setIsAuthenticated(false);
   };
 
+  const loadSection = useCallback(async (section: ContentSectionKey) => {
+    if (loadedSectionsRef.current.has(section)) return;
+    setSectionLoading(true);
+    try {
+      const data = await fetchContentSection(section, { force: true });
+      if (data) {
+        loadedSectionsRef.current.add(section);
+        setContent((prev) => {
+          const base = prev || (defaultSiteContent as unknown as SiteContent);
+          return {
+            ...base,
+            ...(data.siteSettings ? { siteSettings: { ...base.siteSettings, ...data.siteSettings } } : {}),
+            ...(data.navigation ? { navigation: data.navigation } : {}),
+            ...(data.footer ? { footer: data.footer } : {}),
+            ...(data.home ? { home: data.home } : {}),
+            ...(data.works ? { works: data.works } : {}),
+            ...(data.about ? { about: data.about } : {}),
+            ...(data.contact ? { contact: data.contact } : {}),
+          };
+        });
+      }
+    } catch (err) {
+      console.error(`Error fetching ${section} section:`, err);
+    } finally {
+      setSectionLoading(false);
+    }
+  }, []);
+
+  useEffect(() => {
+    if (!isAuthenticated) return;
+    if (activeTab === 'global' || activeTab === 'home' || activeTab === 'works' || activeTab === 'about' || activeTab === 'contact') {
+      void loadSection(activeTab);
+    }
+  }, [activeTab, isAuthenticated, loadSection]);
+
   const fetchContent = async () => {
     setLoading(true);
     try {
-      const data = await fetchSiteContent({ force: true });
-      if (data) {
-        setContent(data);
+      // Load tiny overview (<1KB) first so Admin renders immediately
+      const overview = await fetchContentSection('overview', { force: true });
+      if (overview) {
+        setContent((prev) => {
+          const base = prev || (defaultSiteContent as unknown as SiteContent);
+          return {
+            ...base,
+            ...(overview.siteSettings ? { siteSettings: { ...base.siteSettings, ...overview.siteSettings } } : {}),
+          };
+        });
+      } else {
+        const full = await fetchSiteContent({ force: true });
+        if (full) setContent(full);
       }
     } catch (err) {
       console.error('Error fetching content:', err);
@@ -130,21 +179,47 @@ export default function AdminPage() {
     setSaveSuccess(false);
     setSaveError('');
     try {
-      const res = await fetch('/api/content', {
-        method: 'POST',
+      const isSectionTab =
+        activeTab === 'global' ||
+        activeTab === 'home' ||
+        activeTab === 'works' ||
+        activeTab === 'about' ||
+        activeTab === 'contact';
+
+      const endpoint = isSectionTab ? `/api/content/${activeTab}` : '/api/content';
+      const method = isSectionTab ? 'PATCH' : 'POST';
+      const payload =
+        activeTab === 'global'
+          ? { siteSettings: content.siteSettings, navigation: content.navigation, footer: content.footer }
+          : activeTab === 'home'
+            ? { home: content.home }
+            : activeTab === 'works'
+              ? { works: content.works }
+              : activeTab === 'about'
+                ? { about: content.about }
+                : activeTab === 'contact'
+                  ? { contact: content.contact }
+                  : content;
+
+      const res = await fetch(endpoint, {
+        method,
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(content),
+        body: JSON.stringify(payload),
       });
-      const json = await res.json();
-      if (res.ok && json.ok) {
+      const json = (await res.json().catch(() => null)) as { ok?: boolean; error?: string } | null;
+      if (res.ok && json?.ok) {
         notifySiteContentUpdated(content);
         setSaveSuccess(true);
         setTimeout(() => setSaveSuccess(false), 3500);
+      } else if (res.status === 413) {
+        setSaveError('Payload too large to save. Please re-upload large images.');
       } else {
-        setSaveError(json.error || 'Failed to save');
+        setSaveError(json?.error || `Failed to save (HTTP ${res.status})`);
       }
-    } catch {
-      setSaveError('Network error while saving');
+    } catch (err) {
+      setSaveError(
+        err instanceof Error ? `Network error while saving: ${err.message}` : 'Network error while saving'
+      );
     } finally {
       setSaving(false);
     }
@@ -160,24 +235,17 @@ export default function AdminPage() {
     if (!file) return;
 
     setUploadingField(fieldKey);
-    const formData = new FormData();
-    formData.append('file', file);
-
+    setSaveError('');
     try {
-      const res = await fetch('/api/upload', {
-        method: 'POST',
-        body: formData,
-      });
-      const data = await res.json();
-      if (res.ok && data.ok && data.url) {
-        onUploaded(data.url);
+      const result = await uploadAdminImage(file);
+      if (result.ok && result.url) {
+        onUploaded(result.url);
       } else {
-        alert(data.error || 'Upload failed');
+        setSaveError(result.error || 'Upload failed');
       }
-    } catch (err) {
-      alert('Error uploading image');
     } finally {
       setUploadingField(null);
+      e.target.value = '';
     }
   };
 
@@ -301,6 +369,12 @@ export default function AdminPage() {
         </div>
 
         <div className="flex items-center gap-3 sm:gap-4">
+          {sectionLoading && (
+            <span className="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-mono text-[#fec52d]">
+              <RefreshCw className="w-3 h-3 animate-spin" />
+              <span>Syncing section...</span>
+            </span>
+          )}
           <button
             onClick={handleSaveContent}
             disabled={saving}
@@ -3398,22 +3472,17 @@ export default function AdminPage() {
                                 const files = Array.from(e.target.files || []);
                                 if (files.length === 0) return;
                                 for (const file of files) {
-                                  const formData = new FormData();
-                                  formData.append('file', file);
-                                  try {
-                                    const res = await fetch('/api/upload', { method: 'POST', body: formData });
-                                    const data = await res.json();
-                                    if (data?.ok && data?.url) {
-                                      setContent((prev) => {
-                                        if (!prev) return prev;
-                                        const projects = prev.works.projects.map((p, i) =>
-                                          i === idx ? { ...p, gallery: [...(p.gallery || []), data.url] } : p
-                                        );
-                                        return { ...prev, works: { ...prev.works, projects } };
-                                      });
-                                    }
-                                  } catch (err) {
-                                    console.error('Multi-upload error:', err);
+                                  const result = await uploadAdminImage(file);
+                                  if (result.ok && result.url) {
+                                    setContent((prev) => {
+                                      if (!prev) return prev;
+                                      const projects = prev.works.projects.map((p, i) =>
+                                        i === idx ? { ...p, gallery: [...(p.gallery || []), result.url!] } : p
+                                      );
+                                      return { ...prev, works: { ...prev.works, projects } };
+                                    });
+                                  } else if (result.error) {
+                                    setSaveError(result.error);
                                   }
                                 }
                                 e.target.value = '';

@@ -19,6 +19,13 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: false, error: 'No file uploaded' }, { status: 400 });
     }
 
+    if (file.size > 5.5 * 1024 * 1024) {
+      return NextResponse.json(
+        { ok: false, error: 'Image exceeds 5.5 MB serverless upload limit' },
+        { status: 413 }
+      );
+    }
+
     const bytes = await file.arrayBuffer();
     const buffer = Buffer.from(bytes);
 

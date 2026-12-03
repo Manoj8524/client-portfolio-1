@@ -1,6 +1,6 @@
 'use client';
 
-import type { SiteContent } from './contentStore';
+import type { ContentSectionKey, SiteContent } from './contentStore';
 
 const DEFAULT_MAX_AGE_MS = 10_000;
 const CONTENT_UPDATED_EVENT = 'site-content-updated';
@@ -9,14 +9,64 @@ let clientCache: SiteContent | null = null;
 let clientCacheAt = 0;
 let inFlightFetch: Promise<SiteContent | null> | null = null;
 
+const sectionClientCache = new Map<string, { data: Partial<SiteContent>; at: number }>();
+const inFlightSectionFetches = new Map<string, Promise<Partial<SiteContent> | null>>();
+
 export interface FetchSiteContentOptions {
   force?: boolean;
   maxAgeMs?: number;
 }
 
 /**
- * Shared, deduplicated client-side fetcher for /api/content.
- * Concurrent callers (Navbar, Footer, active page) share a single network request.
+ * Shared, deduplicated client-side fetcher for scoped /api/content/[section].
+ * Each page/component fetches only the tiny slice it needs (e.g. shell ~2KB, about ~3KB).
+ */
+export async function fetchContentSection(
+  section: ContentSectionKey,
+  options: FetchSiteContentOptions = {}
+): Promise<Partial<SiteContent> | null> {
+  const { force = false, maxAgeMs = DEFAULT_MAX_AGE_MS } = options;
+
+  if (!force) {
+    const cached = sectionClientCache.get(section);
+    if (cached && Date.now() - cached.at < maxAgeMs) {
+      return cached.data;
+    }
+    const inFlight = inFlightSectionFetches.get(section);
+    if (inFlight) {
+      return inFlight;
+    }
+  }
+
+  const url = force ? `/api/content/${section}?fresh=1` : `/api/content/${section}`;
+  const fetchOptions: RequestInit = force ? { cache: 'no-store' } : {};
+
+  const request = fetch(url, fetchOptions)
+    .then(async (res) => {
+      if (!res.ok) return null;
+      const data = (await res.json()) as Partial<SiteContent>;
+      if (data && typeof data === 'object') {
+        sectionClientCache.set(section, { data, at: Date.now() });
+        return data;
+      }
+      return null;
+    })
+    .catch(() => null)
+    .finally(() => {
+      if (inFlightSectionFetches.get(section) === request) {
+        inFlightSectionFetches.delete(section);
+      }
+    });
+
+  if (!force) {
+    inFlightSectionFetches.set(section, request);
+  }
+
+  return request;
+}
+
+/**
+ * Shared, deduplicated client-side fetcher for full /api/content.
  */
 export async function fetchSiteContent(
   options: FetchSiteContentOptions = {}
@@ -60,6 +110,7 @@ export async function fetchSiteContent(
 }
 
 export function notifySiteContentUpdated(content?: SiteContent): void {
+  sectionClientCache.clear();
   if (content) {
     clientCache = content;
     clientCacheAt = Date.now();
@@ -72,7 +123,7 @@ export function notifySiteContentUpdated(content?: SiteContent): void {
   }
 }
 
-export function subscribeSiteContent(onUpdate: (content: SiteContent) => void): () => void {
+export function subscribeSiteContent(onUpdate: (content: Partial<SiteContent>) => void): () => void {
   if (typeof window === 'undefined') return () => {};
 
   const handler = (event: Event) => {
@@ -80,7 +131,7 @@ export function subscribeSiteContent(onUpdate: (content: SiteContent) => void): 
     if (custom.detail && custom.detail.siteSettings) {
       onUpdate(custom.detail);
     } else {
-      void fetchSiteContent({ force: true }).then((data) => {
+      void fetchContentSection('shell', { force: true }).then((data) => {
         if (data) onUpdate(data);
       });
     }

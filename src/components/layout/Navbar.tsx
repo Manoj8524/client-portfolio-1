@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Menu, X, ChevronDown, Sparkles } from 'lucide-react';
 import initialContent from '@/data/siteContent.json';
-import { fetchSiteContent, subscribeSiteContent } from '@/lib/clientContent';
+import { fetchContentSection, subscribeSiteContent } from '@/lib/clientContent';
 
 export default function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
@@ -28,17 +28,33 @@ export default function Navbar() {
     setServicesDropdownOpen(false);
   }, [pathname]);
 
-  // Fetch updated content on mount (skip on hidden /admin routes)
+  // Fetch updated shell content on mount (skip on hidden /admin routes)
   useEffect(() => {
     if (pathname?.startsWith('/admin')) return;
     let active = true;
-    void fetchSiteContent().then((data) => {
-      if (active && data) {
-        setContent(data as typeof initialContent);
+    void fetchContentSection('shell').then((data) => {
+      if (active && data?.siteSettings) {
+        setContent((prev) => ({
+          ...prev,
+          siteSettings: data.siteSettings as typeof prev.siteSettings,
+          navigation: (data.navigation as typeof prev.navigation) || prev.navigation,
+          home: data.home?.disciplines
+            ? { ...prev.home, disciplines: data.home.disciplines }
+            : prev.home,
+        }));
       }
     });
     const unsubscribe = subscribeSiteContent((data) => {
-      if (active) setContent(data as typeof initialContent);
+      if (active && data?.siteSettings) {
+        setContent((prev) => ({
+          ...prev,
+          siteSettings: data.siteSettings as typeof prev.siteSettings,
+          navigation: (data.navigation as typeof prev.navigation) || prev.navigation,
+          home: data.home?.disciplines
+            ? { ...prev.home, disciplines: data.home.disciplines }
+            : prev.home,
+        }));
+      }
     });
     return () => {
       active = false;

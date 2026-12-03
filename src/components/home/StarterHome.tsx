@@ -8,7 +8,7 @@ import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
 import type { SiteContent, HeroPosterItem } from '@/lib/contentStore';
 import { resolveCardRatio } from '@/lib/ratioUtils';
-import { fetchSiteContent } from '@/lib/clientContent';
+import { fetchContentSection } from '@/lib/clientContent';
 import defaultContent from '@/data/siteContent.json';
 
 interface StarterHomeProps {
@@ -22,12 +22,16 @@ export default function StarterHome({ initialData }: StarterHomeProps) {
   const watchRef = useRef<HTMLDivElement>(null);
   const galaxyContainerRef = useRef<HTMLDivElement>(null);
 
-  // Sync latest updates from content store on mount (deduplicated)
+  // Sync latest home & works updates from scoped endpoint on mount (deduplicated)
   useEffect(() => {
     let active = true;
-    void fetchSiteContent().then((data) => {
-      if (active && data && data.home) {
-        setContent(data);
+    void fetchContentSection('home').then((data) => {
+      if (active && data?.home) {
+        setContent((prev) => ({
+          ...prev,
+          home: data.home || prev.home,
+          works: data.works || prev.works,
+        }));
       }
     });
     return () => {

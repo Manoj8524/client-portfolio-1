@@ -17,16 +17,20 @@ import {
   Flame,
 } from 'lucide-react';
 import initialContent from '@/data/siteContent.json';
-import { fetchSiteContent } from '@/lib/clientContent';
+import { fetchContentSection } from '@/lib/clientContent';
 
 export default function AboutPage() {
   const [content, setContent] = useState(initialContent);
 
   useEffect(() => {
     let active = true;
-    void fetchSiteContent().then((data) => {
-      if (active && data && data.about) {
-        setContent(data as typeof initialContent);
+    void fetchContentSection('about').then((data) => {
+      if (active && data?.about) {
+        setContent((prev) => ({
+          ...prev,
+          about: data.about as typeof prev.about,
+          siteSettings: (data.siteSettings as typeof prev.siteSettings) || prev.siteSettings,
+        }));
       }
     });
     return () => {

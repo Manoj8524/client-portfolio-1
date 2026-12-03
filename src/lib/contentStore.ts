@@ -210,20 +210,66 @@ const MESSAGES_FILE_PATH = path.join(process.cwd(), 'src', 'data', 'contactMessa
 const CONTENT_CACHE_TTL_MS = 10_000;
 const BASE64_IMAGE_REGEX = /^data:(image\/[a-zA-Z0-9+.-]+);base64,([A-Za-z0-9+/=]+)$/;
 
-// In-memory cached copy + TTL + in-flight deduplication
+// In-memory cached copy + TTL + in-flight deduplication + O(1) section/category indexes
+export type ContentSectionKey =
+  | 'shell'
+  | 'global'
+  | 'home'
+  | 'works'
+  | 'about'
+  | 'contact'
+  | 'overview';
+
+export const VALID_CONTENT_SECTIONS = new Set<ContentSectionKey>([
+  'shell',
+  'global',
+  'home',
+  'works',
+  'about',
+  'contact',
+  'overview',
+]);
+
+interface CachedSectionEntry {
+  json: string;
+  etag: string;
+  builtAt: number;
+}
+
 let cachedContent: SiteContent | null = null;
 let cachedContentAt = 0;
 let inFlightContentPromise: Promise<SiteContent> | null = null;
+const sectionCache = new Map<string, CachedSectionEntry>();
+let worksCategoryIndex = new Map<string, WorkProjectItem[]>();
+
+function rebuildWorksIndex(content: SiteContent): void {
+  const nextIndex = new Map<string, WorkProjectItem[]>();
+  const projects = content.works?.projects || [];
+  for (const proj of projects) {
+    const key = (proj.category || 'UNCATEGORIZED').trim().toUpperCase();
+    const list = nextIndex.get(key);
+    if (list) {
+      list.push(proj);
+    } else {
+      nextIndex.set(key, [proj]);
+    }
+  }
+  worksCategoryIndex = nextIndex;
+}
 
 function setMemoryCache(content: SiteContent): SiteContent {
   cachedContent = content;
   cachedContentAt = Date.now();
+  sectionCache.clear();
+  rebuildWorksIndex(content);
   return content;
 }
 
 export function invalidateSiteContentCache(): void {
   cachedContent = null;
   cachedContentAt = 0;
+  sectionCache.clear();
+  worksCategoryIndex.clear();
 }
 
 /**
@@ -477,6 +523,129 @@ export async function updateSiteContent(newContent: Partial<SiteContent>): Promi
     const message = err instanceof Error ? err.message : 'Failed to update content';
     console.error('Error updating site content:', err);
     return { ok: false, error: message };
+  }
+}
+
+function buildSectionPayload(
+  content: SiteContent,
+  section: ContentSectionKey,
+  category?: string
+): Record<string, unknown> {
+  switch (section) {
+    case 'shell':
+      return {
+        siteSettings: content.siteSettings,
+        navigation: content.navigation,
+        footer: content.footer,
+        home: { disciplines: content.home?.disciplines || [] },
+      };
+    case 'global':
+      return {
+        siteSettings: content.siteSettings,
+        navigation: content.navigation,
+        footer: content.footer,
+      };
+    case 'home':
+      return {
+        home: content.home,
+        works: content.works,
+      };
+    case 'works': {
+      if (category && category.toUpperCase() !== 'ALL') {
+        const normalized = category.trim().toUpperCase();
+        const projects = worksCategoryIndex.get(normalized) || [];
+        return {
+          works: {
+            ...content.works,
+            projects,
+          },
+        };
+      }
+      return { works: content.works };
+    }
+    case 'about':
+      return {
+        about: content.about,
+        siteSettings: content.siteSettings,
+      };
+    case 'contact':
+      return {
+        contact: content.contact,
+        siteSettings: content.siteSettings,
+      };
+    case 'overview': {
+      const posterCols = content.home?.hero?.posterColumns;
+      const heroPosters = posterCols
+        ? Object.values(posterCols).reduce((sum, col) => sum + (Array.isArray(col) ? col.length : 0), 0)
+        : 0;
+      return {
+        siteSettings: {
+          brandName: content.siteSettings?.brandName,
+          statusPill: content.siteSettings?.statusPill,
+        },
+        counts: {
+          worksProjects: content.works?.projects?.length || 0,
+          categories: content.works?.categories?.length || 0,
+          heroPosters,
+          milestones: content.about?.journeyMilestones?.length || 0,
+        },
+      };
+    }
+  }
+}
+
+/**
+ * O(1) cached section payload + ETag builder.
+ */
+export async function getSiteContentSectionJson(
+  section: ContentSectionKey,
+  options?: { bypassCache?: boolean; category?: string }
+): Promise<{ json: string; etag: string }> {
+  const bypass = options?.bypassCache === true;
+  const catKey = options?.category ? options.category.trim().toUpperCase() : '';
+  const cacheKey = `${section}:${catKey}`;
+
+  if (!bypass) {
+    const hit = sectionCache.get(cacheKey);
+    if (hit && Date.now() - hit.builtAt < CONTENT_CACHE_TTL_MS) {
+      return { json: hit.json, etag: hit.etag };
+    }
+  }
+
+  const content = await getSiteContentAsync({ bypassCache: bypass });
+  const payload = buildSectionPayload(content, section, options?.category);
+  const json = JSON.stringify(payload);
+  const etag = `"${crypto.createHash('sha1').update(json).digest('hex').slice(0, 16)}"`;
+
+  sectionCache.set(cacheKey, { json, etag, builtAt: Date.now() });
+  return { json, etag };
+}
+
+/**
+ * Scoped section update so Admin saves only transmit & merge the edited section.
+ */
+export async function updateSiteContentSection(
+  section: ContentSectionKey,
+  payload: Partial<SiteContent>
+): Promise<{ ok: boolean; error?: string }> {
+  switch (section) {
+    case 'global':
+    case 'shell':
+      return updateSiteContent({
+        siteSettings: payload.siteSettings,
+        navigation: payload.navigation,
+        footer: payload.footer,
+      });
+    case 'home':
+      return updateSiteContent({ home: payload.home });
+    case 'works':
+      return updateSiteContent({ works: payload.works });
+    case 'about':
+      return updateSiteContent({ about: payload.about });
+    case 'contact':
+      return updateSiteContent({ contact: payload.contact });
+    default:
+      return updateSiteContent(payload);
   }
 }
 

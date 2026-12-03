@@ -5,7 +5,7 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Mail, Phone, MapPin, CheckCircle2 } from 'lucide-react';
 import initialContent from '@/data/siteContent.json';
-import { fetchSiteContent, subscribeSiteContent } from '@/lib/clientContent';
+import { fetchContentSection, subscribeSiteContent } from '@/lib/clientContent';
 
 export default function Footer() {
   const [email, setEmail] = useState('');
@@ -17,13 +17,23 @@ export default function Footer() {
   useEffect(() => {
     if (pathname?.startsWith('/admin') || pathname === '/') return;
     let active = true;
-    void fetchSiteContent().then((data) => {
-      if (active && data) {
-        setContent(data as typeof initialContent);
+    void fetchContentSection('shell').then((data) => {
+      if (active && data?.siteSettings) {
+        setContent((prev) => ({
+          ...prev,
+          siteSettings: data.siteSettings as typeof prev.siteSettings,
+          footer: (data.footer as typeof prev.footer) || prev.footer,
+        }));
       }
     });
     const unsubscribe = subscribeSiteContent((data) => {
-      if (active) setContent(data as typeof initialContent);
+      if (active && data?.siteSettings) {
+        setContent((prev) => ({
+          ...prev,
+          siteSettings: data.siteSettings as typeof prev.siteSettings,
+          footer: (data.footer as typeof prev.footer) || prev.footer,
+        }));
+      }
     });
     return () => {
       active = false;

@@ -4,7 +4,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { Mail, Phone, MapPin, Send, CheckCircle2, Clock, Sparkles } from 'lucide-react';
 import initialContent from '@/data/siteContent.json';
-import { fetchSiteContent } from '@/lib/clientContent';
+import { fetchContentSection } from '@/lib/clientContent';
 
 export default function ContactPage() {
   const [content, setContent] = useState(initialContent);
@@ -21,9 +21,13 @@ export default function ContactPage() {
 
   useEffect(() => {
     let active = true;
-    void fetchSiteContent().then((data) => {
-      if (active && data && data.contact) {
-        setContent(data as typeof initialContent);
+    void fetchContentSection('contact').then((data) => {
+      if (active && data?.contact) {
+        setContent((prev) => ({
+          ...prev,
+          contact: data.contact as typeof prev.contact,
+          siteSettings: (data.siteSettings as typeof prev.siteSettings) || prev.siteSettings,
+        }));
       }
     });
     return () => {
