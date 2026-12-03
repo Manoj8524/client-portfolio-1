@@ -4,6 +4,7 @@ const nextConfig: NextConfig = {
   cacheComponents: true,
   partialPrefetching: true,
   images: {
+    qualities: [75, 80, 85, 90, 92, 95],
     remotePatterns: [
       {
         protocol: "https",

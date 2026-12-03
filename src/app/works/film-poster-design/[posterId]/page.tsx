@@ -5,6 +5,7 @@ import { useParams, useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { ArrowLeft, ExternalLink, Calendar, Film } from 'lucide-react';
 import { getFilmPosterById, getFilmPosters } from '@/lib/api';
+import { fetchContentSection } from '@/lib/clientContent';
 
 export default function FilmPosterDetailPage() {
   const params = useParams();
@@ -18,12 +19,32 @@ export default function FilmPosterDetailPage() {
     async function loadPoster() {
       if (!posterId) return;
       try {
+        // 1. Check local/CMS works projects first to avoid 404s on CMS/seeded project IDs
+        const worksSection = await fetchContentSection('works');
+        const localMatch = worksSection?.works?.projects?.find(
+          (p) => String(p.id) === String(posterId)
+        );
+        if (localMatch) {
+          setPoster({
+            id: localMatch.id,
+            film_name: localMatch.title,
+            title: localMatch.title,
+            image: localMatch.image,
+            category: localMatch.category,
+            year: localMatch.year,
+            director: localMatch.director,
+            client: localMatch.client,
+            awards: localMatch.awards,
+          });
+          return;
+        }
+
+        // 2. Fallback to external API only for external numeric/slug IDs
         let data = await getFilmPosterById(posterId);
         if (!data) {
-          // fallback search from all posters list
           const all = await getFilmPosters();
           const list = all?.data || all || [];
-          data = list.find((p: any) => String(p.id) === String(posterId) || p.slug === posterId);
+          data = list.find((p: Record<string, unknown>) => String(p.id) === String(posterId) || p.slug === posterId);
         }
         setPoster(data);
       } catch (err) {

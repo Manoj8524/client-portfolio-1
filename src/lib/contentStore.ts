@@ -239,6 +239,7 @@ interface CachedSectionEntry {
 let cachedContent: SiteContent | null = null;
 let cachedContentAt = 0;
 let inFlightContentPromise: Promise<SiteContent> | null = null;
+let supabaseUnreachableUntil = 0;
 const sectionCache = new Map<string, CachedSectionEntry>();
 let worksCategoryIndex = new Map<string, WorkProjectItem[]>();
 
@@ -388,9 +389,13 @@ async function persistContentToStores(merged: SiteContent): Promise<void> {
 async function fetchSiteContentFromOrigin(): Promise<SiteContent> {
   let loaded: SiteContent | null = null;
 
-  // 1. Try Supabase DB
-  try {
-    if (process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.SUPABASE_SERVICE_ROLE_KEY) {
+  // 1. Try Supabase DB (skip temporarily if recently unreachable/ENOTFOUND)
+  if (
+    Date.now() > supabaseUnreachableUntil &&
+    process.env.NEXT_PUBLIC_SUPABASE_URL &&
+    process.env.SUPABASE_SERVICE_ROLE_KEY
+  ) {
+    try {
       const timeoutPromise = new Promise<never>((_, reject) =>
         setTimeout(() => reject(new Error('Supabase request timeout')), 2500)
       );
@@ -404,10 +409,13 @@ async function fetchSiteContentFromOrigin(): Promise<SiteContent> {
 
       if (!error && data?.data) {
         loaded = data.data as SiteContent;
+      } else if (error) {
+        supabaseUnreachableUntil = Date.now() + 5 * 60_000;
       }
+    } catch (err) {
+      supabaseUnreachableUntil = Date.now() + 5 * 60_000;
+      console.warn('Supabase getSiteContentAsync warning, trying Netlify Blobs / local file:', err);
     }
-  } catch (err) {
-    console.warn('Supabase getSiteContentAsync warning, trying Netlify Blobs / local file:', err);
   }
 
   // 2. Try Netlify Blobs

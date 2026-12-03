@@ -1,458 +1,988 @@
 {
-    "siteSettings":  {
-                         "brandName":  "MUTHU",
-                         "statusPill":  "",
-                         "studioCoordinates":  "Ln-1, Kutty Sahib Layout Rd, near Model Engineering College, Thrikkakara, Edappally, Kochi, 682021",
-                         "mapsUrl":  "https://maps.app.goo.gl/MdPt4Z7JEARE5a34A",
-                         "studioEmail":  "info@muthu.design",
-                         "studioPhone":  "+91 9048 326 777",
-                         "copyright":  "Ã‚Â© 2026 MUTHU KEY ART \u0026 DESIGN ARCHITECTURE. ALL RIGHTS RESERVED.",
-                         "socials":  {
-                                         "instagram":  "https://instagram.com/muthu.design",
-                                         "behance":  "https://behance.net/muthudesign",
-                                         "youtube":  "https://youtube.com/@muthudesign",
-                                         "facebook":  "https://facebook.com/muthu.keyart",
-                                         "linkedin":  "https://linkedin.com/in/muthudesign"
-                                     }
-                     },
-    "navigation":  {
-                       "links":  [
-                                     {
-                                         "label":  "Home",
-                                         "href":  "/"
-                                     },
-                                     {
-                                         "label":  "Works",
-                                         "href":  "/works"
-                                     },
-                                     {
-                                         "label":  "Services",
-                                         "href":  "/works"
-                                     },
-                                     {
-                                         "label":  "About",
-                                         "href":  "/about"
-                                     },
-                                     {
-                                         "label":  "Contact",
-                                         "href":  "/contact"
-                                     }
-                                 ],
-                       "cta":  {
-                                   "label":  "GET IN TOUCH",
-                                   "href":  "/contact"
-                               }
-                   },
-    "home":  {
-                 "hero":  {
-                              "avatar":  "/starter_assets/ZaApBaIfuKVadeqET6B3KEc3ZGI.png",
-                              "bioHeading":  "HI, I\u0027M MUTHU Ã¢â‚¬â€ A GRAPHIC \u0026 FILM POSTER DESIGNER BASED IN INDIA, SPECIALIZING IN KEY ART \u0026 CINEMATIC VISUALS.",
-                              "badges":  [
-                                             "FILM POSTER \u0026 VISUAL DESIGNER",
-                                             "180+ OFFICIAL KEY VISUALS",
-                                             "AVAILABLE FOR FREELANCE \u0026 COMMISSIONS"
-                                         ],
-                              "posterAspectRatio":  "4/5",
-                              "ctaPrimary":  {
-                                                 "label":  "GET IN TOUCH",
-                                                 "href":  "/contact"
-                                             },
-                              "ctaSecondary":  {
-                                                   "label":  "EXPLORE WORKS",
-                                                   "href":  "/works"
-                                               },
-                              "posterColumns":  {
-                                                    "lane1":  [
-                                                                  {
-                                                                      "title":  "New Film Poster",
-                                                                      "image":  "/uploads/1795770064362_emerald_sm_post_26.jpg_1_.jpeg"
-                                                                  },
-                                                                  {
-                                                                      "image":  "https://ik.imagekit.io/7yturtsdn0/jn_77c7c8b4fe_Ay--j7Fe4.webp?tr=w-2560%2Cq-80%2Cf-auto%2Cfo-center",
-                                                                      "title":  "Jana Nayagan"
-                                                                  },
-                                                                  {
-                                                                      "image":  "/extracted_assets/hero_wall_crops/crop_c0_p0.webp",
-                                                                      "title":  "Joji"
-                                                                  },
-                                                                  {
-                                                                      "image":  "https://ik.imagekit.io/7yturtsdn0/tt_726a32ab03_-X1prKJYmo.webp?tr=w-2560%2Cq-80%2Cf-auto%2Cfo-center",
-                                                                      "title":  "Thalaivan Thalaivi"
-                                                                  },
-                                                                  {
-                                                                      "image":  "/extracted_assets/hero_wall_crops/crop_c0_p1.webp",
-                                                                      "title":  "Vijay Superum Pournamiyum"
-                                                                  },
-                                                                  {
-                                                                      "image":  "/film_posters_cache/poster_187.webp",
-                                                                      "title":  "Turbo"
-                                                                  },
-                                                                  {
-                                                                      "image":  "/film_posters_cache/poster_202.webp",
-                                                                      "title":  "Aasha"
-                                                                  },
-                                                                  {
-                                                                      "title":  "New Film Poster",
-                                                                      "image":  "/film_posters_cache/poster_187.webp"
-                                                                  },
-                                                                  {
-                                                                      "title":  "New Film Poster",
-                                                                      "image":  "/film_posters_cache/poster_187.webp"
-                                                                  },
-                                                                  {
-                                                                      "title":  "New Film Poster",
-                                                                      "image":  "/film_posters_cache/poster_187.webp"
-                                                                  }
-                                                              ],
-                                                    "lane2":  [
-                                                                  {
-                                                                      "image":  "https://ik.imagekit.io/7yturtsdn0/coolie_bf653c3463_RQCWkJgl6.webp?tr=w-2560%2Cq-80%2Cf-auto%2Cfo-center",
-                                                                      "title":  "Coolie"
-                                                                  },
-                                                                  {
-                                                                      "image":  "/extracted_assets/hero_wall_crops/crop_c1_p0.webp",
-                                                                      "title":  "Victoria"
-                                                                  },
-                                                                  {
-                                                                      "image":  "https://ik.imagekit.io/7yturtsdn0/jaat_5754c2af2c_sIA3w4j2vS.webp?tr=w-2560%2Cq-80%2Cf-auto%2Cfo-center",
-                                                                      "title":  "Jaat"
-                                                                  },
-                                                                  {
-                                                                      "image":  "/extracted_assets/hero_wall_crops/crop_c1_p1.webp",
-                                                                      "title":  "Action Hero Biju"
-                                                                  },
-                                                                  {
-                                                                      "image":  "/film_posters_cache/poster_204.webp",
-                                                                      "title":  "Dhoomakethu"
-                                                                  },
-                                                                  {
-                                                                      "image":  "/film_posters_cache/poster_205.webp",
-                                                                      "title":  "Mela"
-                                                                  }
-                                                              ],
-                                                    "lane3":  [
-                                                                  {
-                                                                      "image":  "https://ik.imagekit.io/7yturtsdn0/Thug_Life_poster_01_a52762edbe_J1zu2bQ2F.webp?tr=w-2560%2Cq-80%2Cf-auto%2Cfo-center",
-                                                                      "title":  "Thug Life"
-                                                                  },
-                                                                  {
-                                                                      "image":  "https://ik.imagekit.io/7yturtsdn0/parasakthi_08a705dcb4_rXa5RNZvK.webp?tr=w-2560%2Cq-80%2Cf-auto%2Cfo-center",
-                                                                      "title":  "Parasakthi"
-                                                                  },
-                                                                  {
-                                                                      "image":  "/extracted_assets/hero_wall_crops/crop_c2_p0.webp",
-                                                                      "title":  "Thudarum"
-                                                                  },
-                                                                  {
-                                                                      "image":  "/extracted_assets/hero_wall_crops/crop_c2_p1.webp",
-                                                                      "title":  "Sookshmadarshini"
-                                                                  },
-                                                                  {
-                                                                      "image":  "/film_posters_cache/poster_207.webp",
-                                                                      "title":  "Operation Ganga"
-                                                                  },
-                                                                  {
-                                                                      "image":  "/film_posters_cache/poster_208.webp",
-                                                                      "title":  "Rao Bahadur"
-                                                                  }
-                                                              ],
-                                                    "lane4":  [
-                                                                  {
-                                                                      "image":  "https://ik.imagekit.io/7yturtsdn0/vm_ff3f97280f_zQqHV8RSz.webp?tr=w-2560%2Cq-80%2Cf-auto%2Cfo-center",
-                                                                      "title":  "Vidaamuyarchi"
-                                                                  },
-                                                                  {
-                                                                      "image":  "/extracted_assets/hero_wall_crops/crop_c3_p0.webp",
-                                                                      "title":  "Shesham Mikeil Fathima"
-                                                                  },
-                                                                  {
-                                                                      "image":  "/extracted_assets/hero_wall_crops/crop_c3_p1.webp",
-                                                                      "title":  "Premalu"
-                                                                  },
-                                                                  {
-                                                                      "image":  "/film_posters_cache/poster_211.webp",
-                                                                      "title":  "Petta Rap"
-                                                                  },
-                                                                  {
-                                                                      "image":  "/film_posters_cache/poster_212.webp",
-                                                                      "title":  "Aavesham"
-                                                                  },
-                                                                  {
-                                                                      "image":  "/film_posters_cache/poster_214.webp",
-                                                                      "title":  "Bramayugam"
-                                                                  }
-                                                              ],
-                                                    "lane5":  [
-                                                                  {
-                                                                      "image":  "https://ik.imagekit.io/7yturtsdn0/madharsi_d36ad71cdd_C8QbiX7zO_.webp?tr=w-2560%2Cq-80%2Cf-auto%2Cfo-center",
-                                                                      "title":  "Madharasi"
-                                                                  },
-                                                                  {
-                                                                      "image":  "/extracted_assets/hero_wall_crops/crop_c4_p0.webp",
-                                                                      "title":  "Second Show"
-                                                                  },
-                                                                  {
-                                                                      "image":  "/extracted_assets/hero_wall_crops/crop_c4_p1.webp",
-                                                                      "title":  "Rao Bahadur"
-                                                                  },
-                                                                  {
-                                                                      "image":  "/film_posters_cache/poster_215.webp",
-                                                                      "title":  "The Goat Life"
-                                                                  },
-                                                                  {
-                                                                      "image":  "/film_posters_cache/poster_216.webp",
-                                                                      "title":  "Manjummel Boys"
-                                                                  },
-                                                                  {
-                                                                      "image":  "/film_posters_cache/poster_217.webp",
-                                                                      "title":  "King of Kotha"
-                                                                  }
-                                                              ]
-                                                }
-                          },
-                 "featuredWatch":  {
-                                       "badge":  "EXECUTIVE PORTFOLIO // SIGNATURE CASE",
-                                       "title":  "THE ART OF HIGH HOROLOGY",
-                                       "description":  "Cinematic advertising and bespoke key visuals crafted for world-class luxury timepieces. Precision rendered for timeless visual impact.",
-                                       "image":  "/extracted_assets/home/home_featured_watch.webp",
-                                       "cta":  {
-                                                   "label":  "Explore Case Study",
-                                                   "href":  "/works"
-                                               }
-                                   },
-                 "showcaseCards":  [
-                                       {
-                                           "tag":  "01 // BRANDING",
-                                           "title":  "Brand, website design, Development",
-                                           "description":  "Tailored for ultra-wide cinematic displays and studio creative reviews.",
-                                           "image":  "/extracted_assets/home/home_showcase_1.webp",
-                                           "link":  "/works?category=BRANDING"
-                                       },
-                                       {
-                                           "tag":  "02 // PACKAGING",
-                                           "title":  "Held by Hands Outdoor Boxes Packaging",
-                                           "description":  "Fluid 120Hz gesture navigation, instant key visual teasers, and responsive key art.",
-                                           "image":  "/extracted_assets/home/home_showcase_2.webp",
-                                           "link":  "/works?category=PRINT+%26+ADS"
-                                       },
-                                       {
-                                           "tag":  "03 // LUXURY",
-                                           "title":  "DIOR Brand, Packaging, Development",
-                                           "description":  "High bit-depth retouching, typographical architecture, and print color matching.",
-                                           "image":  "/extracted_assets/home/home_showcase_3.webp",
-                                           "link":  "/works?category=BRANDING"
-                                       }
-                                   ],
-                 "splitShowcase":  {
-                                       "leftImage":  "/extracted_assets/home/home_split_laptop.webp",
-                                       "leftLink":  "/works?category=PRINT+%26+ADS",
-                                       "leftAlt":  "Devices \u0026 Mockups",
-                                       "rightImage":  "/extracted_assets/home/home_split_mobile.webp",
-                                       "rightLink":  "/works?category=BRANDING",
-                                       "rightAlt":  "R Design Mobile Projects"
-                                   },
-                 "disciplines":  [
-                                     {
-                                         "name":  "Film Poster Design",
-                                         "path":  "/works?category=FILM+POSTERS",
-                                         "desc":  "Bespoke key visuals, first-look teasers, character artworks and international festival posters.",
-                                         "slug":  "film-posters"
-                                     },
-                                     {
-                                         "name":  "Branding",
-                                         "path":  "/works?category=BRANDING",
-                                         "desc":  "Distinctive visual identities, logos, brand guides and strategic positioning.",
-                                         "slug":  "branding"
-                                     },
-                                     {
-                                         "name":  "Social Media Creatives",
-                                         "path":  "/works?category=SOCIAL+MEDIA+CREATIVES",
-                                         "desc":  "Performance advertising, social media curation and viral creative visual campaigns.",
-                                         "slug":  "social-media-creatives"
-                                     },
-                                     {
-                                         "name":  "Print \u0026 Ads",
-                                         "path":  "/works?category=PRINT+%26+ADS",
-                                         "desc":  "High-impact print advertising, packaging mockups, outdoor billboards and brand collateral.",
-                                         "slug":  "print-and-ads"
-                                     }
-                                 ],
-                 "brandsTicker":  {
-                                      "title":  "BRANDS IÃ¢â‚¬â„¢VE WORKED WITH",
-                                      "tag":  "// Trusted By Premier Studios \u0026 Visionary Brands",
-                                      "image":  "/extracted_assets/home/home_brands_ticker.webp",
-                                      "imageHeight":  200,
-                                      "mobileHeight":  130,
-                                      "imageFit":  "contain",
-                                      "opacity":  0.85,
-                                      "logos":  [
-
-                                                ]
-                                  },
-                 "zoomSection":  {
-                                     "word1":  "ZOOM",
-                                     "word2":  "INTO THE",
-                                     "word3":  "EXTRAORDINARY",
-                                     "subtitle":  "Scroll to dive into selected works",
-                                     "backdropImage":  "",
-                                     "cta":  {
-                                                 "label":  "Initiate Collaboration",
-                                                 "href":  "/contact"
-                                             }
-                                 }
-             },
-    "about":  {
-                  "tag":  "// CREATIVE BIOGRAPHY \u0026 ETHOS",
-                  "headline":  "CRAFTING VISUAL LEGACIES FOR CINEMA \u0026 CULTURE.",
-                  "profileImage":  "/starter_assets/ZaApBaIfuKVadeqET6B3KEc3ZGI.png",
-                  "storyParagraphs":  [
-                                          "Hi, I\u0027m Muthu Vel, a graphic designer focused on branding, social media creatives, and print advertising.",
-                                          "My published work includes a full-page front-page advertisement for The Times of India, along with newspaper advertisements for The Hindu and Dinamalar, and magazine advertisements for IndiGo and Air India.",
-                                          "I believe good design goes beyond aesthetics. It\u0027s about understanding the message, developing the right visual direction, and communicating ideas with clarity and purpose.",
-                                          "My approach combines creative thinking, attention to detail, and visual consistency to create meaningful designs that connect brands with people."
-                                      ],
-                  "ctaPrimary":  {
-                                     "label":  "Initiate Project",
-                                     "href":  "/contact"
-                                 },
-                  "ctaSecondary":  {
-                                       "label":  "View Archive",
-                                       "href":  "/works"
-                                   },
-                  "monolith":  {
-                                   "tag":  "// MONOLITH ARCHIVE",
-                                   "title":  "MUTHU",
-                                   "location":  "KOCHI / INDIA",
-                                   "estYear":  "EST. 2018",
-                                   "pillars":  [
-                                                   {
-                                                       "title":  "Theatrical Key Art",
-                                                       "desc":  "Iconic first looks, character posters \u0026 festival releases"
-                                                   },
-                                                   {
-                                                       "title":  "Cinematic Visual Identity",
-                                                       "desc":  "Bespoke typography, lighting aesthetics \u0026 atmospheric depth"
-                                                   },
-                                                   {
-                                                       "title":  "Publicity Architecture",
-                                                       "desc":  "180+ master campaigns launched across Indian cinema"
-                                                   }
-                                               ]
-                               },
-                  "stats":  [
-                                {
-                                    "value":  "180+",
-                                    "label":  "Official Key Visuals",
-                                    "sub":  "Pan-Indian \u0026 Global Titles"
-                                },
-                                {
-                                    "value":  "12+",
-                                    "label":  "Film Industry Awards",
-                                    "sub":  "Poster \u0026 Key Art Accolades"
-                                },
-                                {
-                                    "value":  "45+",
-                                    "label":  "Premier Studios",
-                                    "sub":  "Production Houses \u0026 Brands"
-                                },
-                                {
-                                    "value":  "8+",
-                                    "label":  "Years of Craft",
-                                    "sub":  "Cinema \u0026 Editorial Design"
-                                }
-                            ],
-                  "journeyMilestonesHeading":  {
-                                                   "tag":  "// EVOLUTION \u0026 TIMELINE",
-                                                   "title":  "The Creative Journey."
-                                               },
-                  "journeyMilestones":  [
-                                            {
-                                                "year":  "2024 Ã¢â‚¬â€œ PRESENT",
-                                                "title":  "Lead Key Art Director",
-                                                "role":  "Muthu Key Art Studio",
-                                                "desc":  "Directing master publicity campaigns, international festival posters, and theatrical key art for tier-one South Indian and national cinema."
-                                            },
-                                            {
-                                                "year":  "2021 Ã¢â‚¬â€œ 2024",
-                                                "title":  "Senior Film Publicity Designer",
-                                                "role":  "Premier Entertainment Studios",
-                                                "desc":  "Authored iconic first-look posters, character series, and teaser banners for critically acclaimed Malayalam \u0026 Tamil feature films."
-                                            },
-                                            {
-                                                "year":  "2018 Ã¢â‚¬â€œ 2021",
-                                                "title":  "Visual Concept Artist \u0026 Typographer",
-                                                "role":  "Independent Creative Consultant",
-                                                "desc":  "Specialized in customized title typography, film identity systems, and key art storyboards for upcoming directors."
-                                            }
-                                        ]
-              },
-    "works":  {
-                  "heroTag":  "// EXPLORE A SELECTION OF MY WORK",
-                  "title":  "FROM VISION TO VISUAL",
-                  "subtitle":  "BRANDING, GRAPHIC DESIGN AND VISUAL STORYTELLING",
-                  "backgroundImage":  "/extracted_assets/work/work_hero_bg_clean.webp",
-                  "heroHeight":  100,
-                  "heroHeightUnit":  "vh",
-                  "heroOverlayOpacity":  0.4,
-                  "gridAspectRatio":  "4/5",
-                  "categoryRatios":  {
-                                         "BRANDING":  "4/5",
-                                         "FILM POSTERS":  "2/3",
-                                         "SOCIAL MEDIA CREATIVES":  "4/5",
-                                         "PRINT \u0026 ADS":  "4/5"
-                                     },
-                  "categories":  [
-                                     "BRANDING",
-                                     "FILM POSTERS",
-                                     "SOCIAL MEDIA CREATIVES",
-                                     "PRINT \u0026 ADS"
-                                 ],
-                  "projects":  [
-
-                               ]
-              },
-    "contact":  {
-                    "tag":  "// GET IN TOUCH",
-                    "headline":  "LET\u0027S CREATE SOMETHING EXTRAORDINARY.",
-                    "subtitle":  "Available for feature film key art commissions, international festival campaigns, visual identity consulting, and executive brand design.",
-                    "coordinatesTitle":  "Studio Coordinates",
-                    "officeHours":  "Monday Ã¢â‚¬â€œ Saturday // 09:30 AM Ã¢â‚¬â€œ 07:00 PM IST",
-                    "formTitle":  "Initiate Project Enquiry",
-                    "formSubtitle":  "Fill out the brief coordinates below. Submissions land directly with our senior key art team.",
-                    "formButtonText":  "Submit Project Brief",
-                    "cards":  {
-                                  "emailTitle":  "Email Us",
-                                  "emailSubtitle":  "Typically responds within 24 hours",
-                                  "phoneTitle":  "Call Us",
-                                  "phoneSubtitle":  "Direct studio line",
-                                  "locationTitle":  "Studio Coordinates",
-                                  "locationSubtitle":  "By appointment only"
-                              }
-                },
-    "footer":  {
-                   "newsletterHeading":  "Subscribe to Our Newsletter",
-                   "newsletterDesc":  "Stay updated with our latest offers, key art releases, and studio projects. Sign up for our newsletter.",
-                   "quickLinks":  [
-                                      {
-                                          "label":  "Home",
-                                          "href":  "/"
-                                      },
-                                      {
-                                          "label":  "Works",
-                                          "href":  "/works"
-                                      },
-                                      {
-                                          "label":  "About Us",
-                                          "href":  "/about"
-                                      },
-                                      {
-                                          "label":  "Contact Us",
-                                          "href":  "/contact"
-                                      },
-                                      {
-                                          "label":  "Privacy Policy",
-                                          "href":  "/privacy-policy"
-                                      }
-                                  ]
-               }
+  "siteSettings": {
+    "brandName": "MUTHU",
+    "statusPill": "",
+    "studioCoordinates": "Ln-1, Kutty Sahib Layout Rd, near Model Engineering College, Thrikkakara, Edappally, Kochi, 682021",
+    "mapsUrl": "https://maps.app.goo.gl/MdPt4Z7JEARE5a34A",
+    "studioEmail": "info@muthu.design",
+    "studioPhone": "+91 9048 326 777",
+    "copyright": "Ã‚Â© 2026 MUTHU KEY ART & DESIGN ARCHITECTURE. ALL RIGHTS RESERVED.",
+    "socials": {
+      "instagram": "https://instagram.com/muthu.design",
+      "behance": "https://behance.net/muthudesign",
+      "youtube": "https://youtube.com/@muthudesign",
+      "facebook": "https://facebook.com/muthu.keyart",
+      "linkedin": "https://linkedin.com/in/muthudesign"
+    }
+  },
+  "navigation": {
+    "links": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Works",
+        "href": "/works"
+      },
+      {
+        "label": "Services",
+        "href": "/works"
+      },
+      {
+        "label": "About",
+        "href": "/about"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact"
+      }
+    ],
+    "cta": {
+      "label": "GET IN TOUCH",
+      "href": "/contact"
+    }
+  },
+  "home": {
+    "hero": {
+      "avatar": "/starter_assets/ZaApBaIfuKVadeqET6B3KEc3ZGI.png",
+      "bioHeading": "HI, I'M MUTHU Ã¢â‚¬â€ A GRAPHIC & FILM POSTER DESIGNER BASED IN INDIA, SPECIALIZING IN KEY ART & CINEMATIC VISUALS.",
+      "badges": [
+        "FILM POSTER & VISUAL DESIGNER",
+        "180+ OFFICIAL KEY VISUALS",
+        "AVAILABLE FOR FREELANCE & COMMISSIONS"
+      ],
+      "posterAspectRatio": "4/5",
+      "ctaPrimary": {
+        "label": "GET IN TOUCH",
+        "href": "/contact"
+      },
+      "ctaSecondary": {
+        "label": "EXPLORE WORKS",
+        "href": "/works"
+      },
+      "posterColumns": {
+        "lane1": [
+          {
+            "title": "New Film Poster",
+            "image": "/uploads/1795770064362_emerald_sm_post_26.jpg_1_.jpeg"
+          },
+          {
+            "image": "https://ik.imagekit.io/7yturtsdn0/jn_77c7c8b4fe_Ay--j7Fe4.webp?tr=w-2560%2Cq-80%2Cf-auto%2Cfo-center",
+            "title": "Jana Nayagan"
+          },
+          {
+            "image": "/extracted_assets/hero_wall_crops/crop_c0_p0.webp",
+            "title": "Joji"
+          },
+          {
+            "image": "https://ik.imagekit.io/7yturtsdn0/tt_726a32ab03_-X1prKJYmo.webp?tr=w-2560%2Cq-80%2Cf-auto%2Cfo-center",
+            "title": "Thalaivan Thalaivi"
+          },
+          {
+            "image": "/extracted_assets/hero_wall_crops/crop_c0_p1.webp",
+            "title": "Vijay Superum Pournamiyum"
+          },
+          {
+            "image": "/film_posters_cache/poster_187.webp",
+            "title": "Turbo"
+          },
+          {
+            "image": "/film_posters_cache/poster_202.webp",
+            "title": "Aasha"
+          },
+          {
+            "title": "New Film Poster",
+            "image": "/film_posters_cache/poster_187.webp"
+          },
+          {
+            "title": "New Film Poster",
+            "image": "/film_posters_cache/poster_187.webp"
+          },
+          {
+            "title": "New Film Poster",
+            "image": "/film_posters_cache/poster_187.webp"
+          }
+        ],
+        "lane2": [
+          {
+            "image": "https://ik.imagekit.io/7yturtsdn0/coolie_bf653c3463_RQCWkJgl6.webp?tr=w-2560%2Cq-80%2Cf-auto%2Cfo-center",
+            "title": "Coolie"
+          },
+          {
+            "image": "/extracted_assets/hero_wall_crops/crop_c1_p0.webp",
+            "title": "Victoria"
+          },
+          {
+            "image": "https://ik.imagekit.io/7yturtsdn0/jaat_5754c2af2c_sIA3w4j2vS.webp?tr=w-2560%2Cq-80%2Cf-auto%2Cfo-center",
+            "title": "Jaat"
+          },
+          {
+            "image": "/extracted_assets/hero_wall_crops/crop_c1_p1.webp",
+            "title": "Action Hero Biju"
+          },
+          {
+            "image": "/film_posters_cache/poster_204.webp",
+            "title": "Dhoomakethu"
+          },
+          {
+            "image": "/film_posters_cache/poster_205.webp",
+            "title": "Mela"
+          }
+        ],
+        "lane3": [
+          {
+            "image": "https://ik.imagekit.io/7yturtsdn0/Thug_Life_poster_01_a52762edbe_J1zu2bQ2F.webp?tr=w-2560%2Cq-80%2Cf-auto%2Cfo-center",
+            "title": "Thug Life"
+          },
+          {
+            "image": "https://ik.imagekit.io/7yturtsdn0/parasakthi_08a705dcb4_rXa5RNZvK.webp?tr=w-2560%2Cq-80%2Cf-auto%2Cfo-center",
+            "title": "Parasakthi"
+          },
+          {
+            "image": "/extracted_assets/hero_wall_crops/crop_c2_p0.webp",
+            "title": "Thudarum"
+          },
+          {
+            "image": "/extracted_assets/hero_wall_crops/crop_c2_p1.webp",
+            "title": "Sookshmadarshini"
+          },
+          {
+            "image": "/film_posters_cache/poster_207.webp",
+            "title": "Operation Ganga"
+          },
+          {
+            "image": "/film_posters_cache/poster_208.webp",
+            "title": "Rao Bahadur"
+          }
+        ],
+        "lane4": [
+          {
+            "image": "https://ik.imagekit.io/7yturtsdn0/vm_ff3f97280f_zQqHV8RSz.webp?tr=w-2560%2Cq-80%2Cf-auto%2Cfo-center",
+            "title": "Vidaamuyarchi"
+          },
+          {
+            "image": "/extracted_assets/hero_wall_crops/crop_c3_p0.webp",
+            "title": "Shesham Mikeil Fathima"
+          },
+          {
+            "image": "/extracted_assets/hero_wall_crops/crop_c3_p1.webp",
+            "title": "Premalu"
+          },
+          {
+            "image": "/film_posters_cache/poster_211.webp",
+            "title": "Petta Rap"
+          },
+          {
+            "image": "/film_posters_cache/poster_212.webp",
+            "title": "Aavesham"
+          },
+          {
+            "image": "/film_posters_cache/poster_214.webp",
+            "title": "Bramayugam"
+          }
+        ],
+        "lane5": [
+          {
+            "image": "https://ik.imagekit.io/7yturtsdn0/madharsi_d36ad71cdd_C8QbiX7zO_.webp?tr=w-2560%2Cq-80%2Cf-auto%2Cfo-center",
+            "title": "Madharasi"
+          },
+          {
+            "image": "/extracted_assets/hero_wall_crops/crop_c4_p0.webp",
+            "title": "Second Show"
+          },
+          {
+            "image": "/extracted_assets/hero_wall_crops/crop_c4_p1.webp",
+            "title": "Rao Bahadur"
+          },
+          {
+            "image": "/film_posters_cache/poster_215.webp",
+            "title": "The Goat Life"
+          },
+          {
+            "image": "/film_posters_cache/poster_216.webp",
+            "title": "Manjummel Boys"
+          },
+          {
+            "image": "/film_posters_cache/poster_217.webp",
+            "title": "King of Kotha"
+          }
+        ]
+      }
+    },
+    "featuredWatch": {
+      "badge": "EXECUTIVE PORTFOLIO // SIGNATURE CASE",
+      "title": "THE ART OF HIGH HOROLOGY",
+      "description": "Cinematic advertising and bespoke key visuals crafted for world-class luxury timepieces. Precision rendered for timeless visual impact.",
+      "image": "/extracted_assets/home/home_featured_watch.webp",
+      "cta": {
+        "label": "Explore Case Study",
+        "href": "/works"
+      }
+    },
+    "showcaseCards": [
+      {
+        "tag": "01 // BRANDING",
+        "title": "Brand, website design, Development",
+        "description": "Tailored for ultra-wide cinematic displays and studio creative reviews.",
+        "image": "/extracted_assets/home/home_showcase_1.webp",
+        "link": "/works?category=BRANDING"
+      },
+      {
+        "tag": "02 // PACKAGING",
+        "title": "Held by Hands Outdoor Boxes Packaging",
+        "description": "Fluid 120Hz gesture navigation, instant key visual teasers, and responsive key art.",
+        "image": "/extracted_assets/home/home_showcase_2.webp",
+        "link": "/works?category=PRINT+%26+ADS"
+      },
+      {
+        "tag": "03 // LUXURY",
+        "title": "DIOR Brand, Packaging, Development",
+        "description": "High bit-depth retouching, typographical architecture, and print color matching.",
+        "image": "/extracted_assets/home/home_showcase_3.webp",
+        "link": "/works?category=BRANDING"
+      }
+    ],
+    "splitShowcase": {
+      "leftImage": "/extracted_assets/home/home_split_laptop.webp",
+      "leftLink": "/works?category=PRINT+%26+ADS",
+      "leftAlt": "Devices & Mockups",
+      "rightImage": "/extracted_assets/home/home_split_mobile.webp",
+      "rightLink": "/works?category=BRANDING",
+      "rightAlt": "R Design Mobile Projects"
+    },
+    "disciplines": [
+      {
+        "name": "Film Poster Design",
+        "path": "/works?category=FILM+POSTERS",
+        "desc": "Bespoke key visuals, first-look teasers, character artworks and international festival posters.",
+        "slug": "film-posters"
+      },
+      {
+        "name": "Branding",
+        "path": "/works?category=BRANDING",
+        "desc": "Distinctive visual identities, logos, brand guides and strategic positioning.",
+        "slug": "branding"
+      },
+      {
+        "name": "Social Media Creatives",
+        "path": "/works?category=SOCIAL+MEDIA+CREATIVES",
+        "desc": "Performance advertising, social media curation and viral creative visual campaigns.",
+        "slug": "social-media-creatives"
+      },
+      {
+        "name": "Print & Ads",
+        "path": "/works?category=PRINT+%26+ADS",
+        "desc": "High-impact print advertising, packaging mockups, outdoor billboards and brand collateral.",
+        "slug": "print-and-ads"
+      }
+    ],
+    "brandsTicker": {
+      "title": "BRANDS IÃ¢â‚¬â„¢VE WORKED WITH",
+      "tag": "// Trusted By Premier Studios & Visionary Brands",
+      "image": "/extracted_assets/home/home_brands_ticker.webp",
+      "imageHeight": 200,
+      "mobileHeight": 130,
+      "imageFit": "contain",
+      "opacity": 0.85,
+      "logos": []
+    },
+    "zoomSection": {
+      "word1": "ZOOM",
+      "word2": "INTO THE",
+      "word3": "EXTRAORDINARY",
+      "subtitle": "Scroll to dive into selected works",
+      "backdropImage": "",
+      "cta": {
+        "label": "Initiate Collaboration",
+        "href": "/contact"
+      }
+    }
+  },
+  "about": {
+    "tag": "// CREATIVE BIOGRAPHY & ETHOS",
+    "headline": "CRAFTING VISUAL LEGACIES FOR CINEMA & CULTURE.",
+    "profileImage": "/starter_assets/ZaApBaIfuKVadeqET6B3KEc3ZGI.png",
+    "storyParagraphs": [
+      "Hi, I'm Muthu Vel, a graphic designer focused on branding, social media creatives, and print advertising.",
+      "My published work includes a full-page front-page advertisement for The Times of India, along with newspaper advertisements for The Hindu and Dinamalar, and magazine advertisements for IndiGo and Air India.",
+      "I believe good design goes beyond aesthetics. It's about understanding the message, developing the right visual direction, and communicating ideas with clarity and purpose.",
+      "My approach combines creative thinking, attention to detail, and visual consistency to create meaningful designs that connect brands with people."
+    ],
+    "ctaPrimary": {
+      "label": "Initiate Project",
+      "href": "/contact"
+    },
+    "ctaSecondary": {
+      "label": "View Archive",
+      "href": "/works"
+    },
+    "monolith": {
+      "tag": "// MONOLITH ARCHIVE",
+      "title": "MUTHU",
+      "location": "KOCHI / INDIA",
+      "estYear": "EST. 2018",
+      "pillars": [
+        {
+          "title": "Theatrical Key Art",
+          "desc": "Iconic first looks, character posters & festival releases"
+        },
+        {
+          "title": "Cinematic Visual Identity",
+          "desc": "Bespoke typography, lighting aesthetics & atmospheric depth"
+        },
+        {
+          "title": "Publicity Architecture",
+          "desc": "180+ master campaigns launched across Indian cinema"
+        }
+      ]
+    },
+    "stats": [
+      {
+        "value": "180+",
+        "label": "Official Key Visuals",
+        "sub": "Pan-Indian & Global Titles"
+      },
+      {
+        "value": "12+",
+        "label": "Film Industry Awards",
+        "sub": "Poster & Key Art Accolades"
+      },
+      {
+        "value": "45+",
+        "label": "Premier Studios",
+        "sub": "Production Houses & Brands"
+      },
+      {
+        "value": "8+",
+        "label": "Years of Craft",
+        "sub": "Cinema & Editorial Design"
+      }
+    ],
+    "journeyMilestonesHeading": {
+      "tag": "// EVOLUTION & TIMELINE",
+      "title": "The Creative Journey."
+    },
+    "journeyMilestones": [
+      {
+        "year": "2024 Ã¢â‚¬â€œ PRESENT",
+        "title": "Lead Key Art Director",
+        "role": "Muthu Key Art Studio",
+        "desc": "Directing master publicity campaigns, international festival posters, and theatrical key art for tier-one South Indian and national cinema."
+      },
+      {
+        "year": "2021 Ã¢â‚¬â€œ 2024",
+        "title": "Senior Film Publicity Designer",
+        "role": "Premier Entertainment Studios",
+        "desc": "Authored iconic first-look posters, character series, and teaser banners for critically acclaimed Malayalam & Tamil feature films."
+      },
+      {
+        "year": "2018 Ã¢â‚¬â€œ 2021",
+        "title": "Visual Concept Artist & Typographer",
+        "role": "Independent Creative Consultant",
+        "desc": "Specialized in customized title typography, film identity systems, and key art storyboards for upcoming directors."
+      }
+    ]
+  },
+  "works": {
+    "heroTag": "// EXPLORE A SELECTION OF MY WORK",
+    "title": "FROM VISION TO VISUAL",
+    "subtitle": "BRANDING, GRAPHIC DESIGN AND VISUAL STORYTELLING",
+    "backgroundImage": "/extracted_assets/work/work_hero_bg_clean.webp",
+    "heroHeight": 100,
+    "heroHeightUnit": "vh",
+    "heroOverlayOpacity": 0.4,
+    "gridAspectRatio": "4/5",
+    "categoryRatios": {
+      "BRANDING": "4/5",
+      "FILM POSTERS": "2/3",
+      "SOCIAL MEDIA CREATIVES": "4/5",
+      "PRINT & ADS": "4/5"
+    },
+    "categories": [
+      "BRANDING",
+      "FILM POSTERS",
+      "SOCIAL MEDIA CREATIVES",
+      "PRINT & ADS"
+    ],
+    "projects": [
+      {
+        "id": "proj_1796273936299",
+        "title": "New Key Visual Project",
+        "category": "PRINT & ADS",
+        "year": "2026",
+        "image": "/uploads/1796273948883_whatsapp_image_2026-12-01_at_10.04.17_pm.jpeg",
+        "director": "Visionary Director",
+        "client": "Premier Studio",
+        "awards": "Official Selection",
+        "featured": false,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "poster_218",
+        "title": "Don't Trouble the Trouble",
+        "category": "FILM POSTERS",
+        "year": "2026",
+        "image": "/film_posters_cache/poster_218.webp",
+        "director": "Lokesh",
+        "client": "Aashirvad Cinemas",
+        "awards": "Official Key Art",
+        "featured": true,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "poster_217",
+        "title": "Picnic",
+        "category": "FILM POSTERS",
+        "year": "2026",
+        "image": "/film_posters_cache/poster_217.webp",
+        "director": "Prashanth",
+        "client": "Wayfarer Films",
+        "awards": "Theatrical Poster",
+        "featured": true,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "poster_216",
+        "title": "Aasha",
+        "category": "FILM POSTERS",
+        "year": "2026",
+        "image": "/film_posters_cache/poster_216.webp",
+        "director": "Amal Neerad",
+        "client": "Hombale Films",
+        "awards": "Official Key Art",
+        "featured": true,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "poster_214",
+        "title": "Mela",
+        "category": "FILM POSTERS",
+        "year": "2027",
+        "image": "/film_posters_cache/poster_214.webp",
+        "director": "Jeethu Joseph",
+        "client": "Mammootty Kampany",
+        "awards": "Theatrical Poster",
+        "featured": true,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "poster_215",
+        "title": "Operation Gnaga",
+        "category": "FILM POSTERS",
+        "year": "2027",
+        "image": "/film_posters_cache/poster_215.webp",
+        "director": "Mahesh",
+        "client": "Friday Film House",
+        "awards": "Official Key Art",
+        "featured": true,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "poster_211",
+        "title": "Bethlehem Kudumba Unit",
+        "category": "FILM POSTERS",
+        "year": "2026",
+        "image": "/film_posters_cache/poster_211.webp",
+        "director": "Rajamouli",
+        "client": "Sony Pictures India",
+        "awards": "Theatrical Poster",
+        "featured": true,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "poster_210",
+        "title": "Dhoomakethu",
+        "category": "FILM POSTERS",
+        "year": "2026",
+        "image": "/film_posters_cache/poster_210.webp",
+        "director": "Vysakh",
+        "client": "E4 Entertainment",
+        "awards": "Official Key Art",
+        "featured": false,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "poster_209",
+        "title": "Rao Bahadur",
+        "category": "FILM POSTERS",
+        "year": "2026",
+        "image": "/film_posters_cache/poster_209.webp",
+        "director": "Kiran",
+        "client": "Central Pictures",
+        "awards": "Theatrical Poster",
+        "featured": false,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "poster_208",
+        "title": "Nedumkandam Miracle",
+        "category": "FILM POSTERS",
+        "year": "2026",
+        "image": "/film_posters_cache/poster_208.webp",
+        "director": "Shashank",
+        "client": "Baweja Studios",
+        "awards": "Official Key Art",
+        "featured": false,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "poster_97",
+        "title": "Irumudi",
+        "category": "FILM POSTERS",
+        "year": "2026",
+        "image": "/film_posters_cache/poster_97.webp",
+        "director": "Mathew",
+        "client": "Geetha Arts",
+        "awards": "Theatrical Poster",
+        "featured": false,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "poster_207",
+        "title": "Raasa Leela",
+        "category": "FILM POSTERS",
+        "year": "2028",
+        "image": "/film_posters_cache/poster_207.webp",
+        "director": "Anil",
+        "client": "Mythri Movie Makers",
+        "awards": "Official Key Art",
+        "featured": false,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "poster_213",
+        "title": "Pallaburusu",
+        "category": "FILM POSTERS",
+        "year": "2026",
+        "image": "/film_posters_cache/poster_213.webp",
+        "director": "Gokul",
+        "client": "Sithara Entertainments",
+        "awards": "Theatrical Poster",
+        "featured": false,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "poster_212",
+        "title": "Radhimaa",
+        "category": "FILM POSTERS",
+        "year": "2026",
+        "image": "/film_posters_cache/poster_212.webp",
+        "director": "Lokesh",
+        "client": "Aashirvad Cinemas",
+        "awards": "Official Key Art",
+        "featured": false,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "poster_206",
+        "title": "Maa Inti Bangaaram",
+        "category": "FILM POSTERS",
+        "year": "2026",
+        "image": "/film_posters_cache/poster_206.webp",
+        "director": "Prashanth",
+        "client": "Wayfarer Films",
+        "awards": "Theatrical Poster",
+        "featured": false,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "poster_205",
+        "title": "Balan: The Boy",
+        "category": "FILM POSTERS",
+        "year": "2026",
+        "image": "/film_posters_cache/poster_205.webp",
+        "director": "Amal Neerad",
+        "client": "Hombale Films",
+        "awards": "Official Key Art",
+        "featured": false,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "poster_204",
+        "title": "Sing Geetham",
+        "category": "FILM POSTERS",
+        "year": "2026",
+        "image": "/film_posters_cache/poster_204.webp",
+        "director": "Jeethu Joseph",
+        "client": "Mammootty Kampany",
+        "awards": "Theatrical Poster",
+        "featured": false,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "poster_89",
+        "title": "I, Nobody",
+        "category": "FILM POSTERS",
+        "year": "2026",
+        "image": "/film_posters_cache/poster_89.webp",
+        "director": "Mahesh",
+        "client": "Friday Film House",
+        "awards": "Official Key Art",
+        "featured": false,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "poster_187",
+        "title": "Rowdy Janardhana",
+        "category": "FILM POSTERS",
+        "year": "2026",
+        "image": "/film_posters_cache/poster_187.webp",
+        "director": "Rajamouli",
+        "client": "Sony Pictures India",
+        "awards": "Theatrical Poster",
+        "featured": false,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "poster_202",
+        "title": "Kattalan",
+        "category": "FILM POSTERS",
+        "year": "2026",
+        "image": "/film_posters_cache/poster_202.webp",
+        "director": "Vysakh",
+        "client": "E4 Entertainment",
+        "awards": "Official Key Art",
+        "featured": false,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "poster_203",
+        "title": "Mollywood Times",
+        "category": "FILM POSTERS",
+        "year": "2026",
+        "image": "/film_posters_cache/poster_203.webp",
+        "director": "Kiran",
+        "client": "Central Pictures",
+        "awards": "Theatrical Poster",
+        "featured": false,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "poster_183",
+        "title": "Bharathanyam 2: Mohiniyattam",
+        "category": "FILM POSTERS",
+        "year": "2026",
+        "image": "https://yt.jinskadamthodu.com/storage/film_posters/W3AoGiB6oNKCpvzqULaV7mV3wWkWuRgMxSC8vM6C.webp",
+        "director": "Shashank",
+        "client": "Baweja Studios",
+        "awards": "Official Key Art",
+        "featured": false,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "poster_182",
+        "title": "Vaazha 2: Biopic of a Billion Bros",
+        "category": "FILM POSTERS",
+        "year": "2026",
+        "image": "https://yt.jinskadamthodu.com/storage/film_posters/s7k1uS30NwyCMBNMWqmIUzh7yJ4vw6VMgkNU5YDq.webp",
+        "director": "Mathew",
+        "client": "Geetha Arts",
+        "awards": "Theatrical Poster",
+        "featured": false,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "poster_95",
+        "title": "TTT: Thalaivar Thambi Thalaimaiyil",
+        "category": "FILM POSTERS",
+        "year": "2026",
+        "image": "https://yt.jinskadamthodu.com/storage/film_posters/R6czw7UbpQSz3PMCu4WpnZj2DrHS9FGVI2Q9pOQ8.webp",
+        "director": "Anil",
+        "client": "Mythri Movie Makers",
+        "awards": "Official Key Art",
+        "featured": false,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "poster_178",
+        "title": "Nere Chovva",
+        "category": "FILM POSTERS",
+        "year": "2026",
+        "image": "https://yt.jinskadamthodu.com/storage/film_posters/WLg8X3Phgn1vhQ7K7EkYntrw7tztb0Zy5ocd9ID5.webp",
+        "director": "Gokul",
+        "client": "Sithara Entertainments",
+        "awards": "Theatrical Poster",
+        "featured": false,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "poster_177",
+        "title": "Baa Baa Black Sheep",
+        "category": "FILM POSTERS",
+        "year": "2026",
+        "image": "https://yt.jinskadamthodu.com/storage/film_posters/g5yR2D3QUlpk5jxHtuqQ8hi2L3fpJZ4jgD8VLGor.webp",
+        "director": "Lokesh",
+        "client": "Aashirvad Cinemas",
+        "awards": "Official Key Art",
+        "featured": false,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "poster_71",
+        "title": "Eko",
+        "category": "FILM POSTERS",
+        "year": "2025",
+        "image": "https://yt.jinskadamthodu.com/storage/film_posters/mAg2M2fuB5eWGR02KHGl33SnCLlmBOxDnB0mewCT.webp",
+        "director": "Prashanth",
+        "client": "Wayfarer Films",
+        "awards": "Theatrical Poster",
+        "featured": false,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "poster_63",
+        "title": "Premalu",
+        "category": "FILM POSTERS",
+        "year": "2024",
+        "image": "https://yt.jinskadamthodu.com/storage/film_posters/main/zEQm2dnojWSvU1AqfuXJoDbJoN7vUVXDbTlayNyV.webp",
+        "director": "Amal Neerad",
+        "client": "Hombale Films",
+        "awards": "Official Key Art",
+        "featured": false,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "poster_62",
+        "title": "Manjummel Boys",
+        "category": "FILM POSTERS",
+        "year": "2024",
+        "image": "https://yt.jinskadamthodu.com/storage/film_posters/bQbvRkAR8ihtfgjDjRWl0W0fAKkHYusB4laSwOyN.webp",
+        "director": "Jeethu Joseph",
+        "client": "Mammootty Kampany",
+        "awards": "Theatrical Poster",
+        "featured": false,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "poster_88",
+        "title": "Chatha Pacha: The Ring of Rowdies",
+        "category": "FILM POSTERS",
+        "year": "2026",
+        "image": "https://yt.jinskadamthodu.com/storage/film_posters/FVq5waMN0kC3ramLtEgyCBOH9e8zfBhJagtRQjs1.webp",
+        "director": "Mahesh",
+        "client": "Friday Film House",
+        "awards": "Official Key Art",
+        "featured": false,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "poster_106",
+        "title": "Rekhachithram",
+        "category": "FILM POSTERS",
+        "year": "2025",
+        "image": "https://yt.jinskadamthodu.com/storage/film_posters/w4R3cfKDnqmgmi83GRqpM8i7UwjTnkU4LMMasrhI.webp",
+        "director": "Rajamouli",
+        "client": "Sony Pictures India",
+        "awards": "Theatrical Poster",
+        "featured": false,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "work_card_1",
+        "title": "Matte Obsidian Brand System",
+        "category": "BRANDING",
+        "year": "2025",
+        "image": "/extracted_assets/work/work_card_1.webp",
+        "director": "Muthu Studio",
+        "client": "Obsidian Luxe",
+        "awards": "Identity Design Gold",
+        "featured": true,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "work_card_4",
+        "title": "Aether Visual Identity & Guidelines",
+        "category": "BRANDING",
+        "year": "2025",
+        "image": "/extracted_assets/work/work_card_4.webp",
+        "director": "Muthu Studio",
+        "client": "Aether Labs",
+        "awards": "Brand Architecture Award",
+        "featured": true,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "work_card_5",
+        "title": "Kochi Biennale Monograph Branding",
+        "category": "BRANDING",
+        "year": "2025",
+        "image": "/extracted_assets/work/work_card_5.webp",
+        "director": "Muthu Studio",
+        "client": "Biennale Foundation",
+        "awards": "Editorial Selection",
+        "featured": false,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "work_card_6",
+        "title": "Luxe Atelier Minimal Packaging",
+        "category": "BRANDING",
+        "year": "2026",
+        "image": "/extracted_assets/work/work_card_6.webp",
+        "director": "Muthu Studio",
+        "client": "Atelier Couture",
+        "awards": "Packaging Excellence",
+        "featured": false,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "work_card_2",
+        "title": "Cinema Festival Social Suite",
+        "category": "SOCIAL MEDIA CREATIVES",
+        "year": "2025",
+        "image": "/extracted_assets/work/work_card_2.webp",
+        "director": "Muthu Studio",
+        "client": "CineCulture",
+        "awards": "Viral Reach Award",
+        "featured": true,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "work_social_2",
+        "title": "Dynamic Reel Campaign Visuals",
+        "category": "SOCIAL MEDIA CREATIVES",
+        "year": "2025",
+        "image": "/extracted_assets/work/work_07_Layer_3_copy_2.webp",
+        "director": "Muthu Studio",
+        "client": "BoxOffice Buzz",
+        "awards": "Social Impact Gold",
+        "featured": false,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "work_social_3",
+        "title": "Character Announcement Cards",
+        "category": "SOCIAL MEDIA CREATIVES",
+        "year": "2026",
+        "image": "/extracted_assets/work/work_09_Layer_3_copy_3.webp",
+        "director": "Muthu Studio",
+        "client": "Star Studios",
+        "awards": "Launch Campaign",
+        "featured": false,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "work_card_3",
+        "title": "Editorial Print Exhibition",
+        "category": "PRINT & ADS",
+        "year": "2025",
+        "image": "/extracted_assets/work/work_card_3.webp",
+        "director": "Muthu Studio",
+        "client": "Galleria Art",
+        "awards": "Print Gold Award",
+        "featured": true,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "work_print_2",
+        "title": "Times Cinema Full-Page Feature",
+        "category": "PRINT & ADS",
+        "year": "2025",
+        "image": "/extracted_assets/work/work_13_Layer_3_copy_3.webp",
+        "director": "Muthu Studio",
+        "client": "Cinema Times",
+        "awards": "Full Spread Feature",
+        "featured": false,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "work_print_3",
+        "title": "Grand Theatrical Standee Art",
+        "category": "PRINT & ADS",
+        "year": "2026",
+        "image": "/extracted_assets/work/work_15_Screenshot_2026-10-11_at_1_00_25_PM.webp",
+        "director": "Muthu Studio",
+        "client": "Multiplex Media",
+        "awards": "Theatrical Display",
+        "featured": false,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      }
+    ]
+  },
+  "contact": {
+    "tag": "// GET IN TOUCH",
+    "headline": "LET'S CREATE SOMETHING EXTRAORDINARY.",
+    "subtitle": "Available for feature film key art commissions, international festival campaigns, visual identity consulting, and executive brand design.",
+    "coordinatesTitle": "Studio Coordinates",
+    "officeHours": "Monday Ã¢â‚¬â€œ Saturday // 09:30 AM Ã¢â‚¬â€œ 07:00 PM IST",
+    "formTitle": "Initiate Project Enquiry",
+    "formSubtitle": "Fill out the brief coordinates below. Submissions land directly with our senior key art team.",
+    "formButtonText": "Submit Project Brief",
+    "cards": {
+      "emailTitle": "Email Us",
+      "emailSubtitle": "Typically responds within 24 hours",
+      "phoneTitle": "Call Us",
+      "phoneSubtitle": "Direct studio line",
+      "locationTitle": "Studio Coordinates",
+      "locationSubtitle": "By appointment only"
+    }
+  },
+  "footer": {
+    "newsletterHeading": "Subscribe to Our Newsletter",
+    "newsletterDesc": "Stay updated with our latest offers, key art releases, and studio projects. Sign up for our newsletter.",
+    "quickLinks": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "Works",
+        "href": "/works"
+      },
+      {
+        "label": "About Us",
+        "href": "/about"
+      },
+      {
+        "label": "Contact Us",
+        "href": "/contact"
+      },
+      {
+        "label": "Privacy Policy",
+        "href": "/privacy-policy"
+      }
+    ]
+  }
 }

@@ -60,12 +60,21 @@ function WorksContent() {
   const [selectedProject, setSelectedProject] = useState<WorkProjectItem | null>(null);
 
   useEffect(() => {
+    if (!selectedProject) return;
+    const prevHtmlOverflow = document.documentElement.style.overflow;
+    const prevBodyOverflow = document.body.style.overflow;
+    document.documentElement.style.overflow = 'hidden';
+    document.body.style.overflow = 'hidden';
+
     const onKeyDown = (e: KeyboardEvent) => {
-      if (!selectedProject) return;
       if (e.key === 'Escape') setSelectedProject(null);
     };
     window.addEventListener('keydown', onKeyDown);
-    return () => window.removeEventListener('keydown', onKeyDown);
+    return () => {
+      document.documentElement.style.overflow = prevHtmlOverflow;
+      document.body.style.overflow = prevBodyOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
   }, [selectedProject]);
 
   const scrollToCategoryTabs = (behavior: ScrollBehavior = 'smooth') => {
@@ -335,11 +344,12 @@ function WorksContent() {
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
               onClick={() => setSelectedProject(null)}
-              className="fixed inset-0 z-50 bg-black/95 backdrop-blur-md flex flex-col items-center justify-center p-3 sm:p-6"
+              data-lenis-prevent
+              className="fixed inset-0 z-[100] bg-black/95 backdrop-blur-md flex flex-col items-center justify-center p-3 sm:p-6"
             >
               <div
                 onClick={(e) => e.stopPropagation()}
-                className="relative w-full max-w-4xl max-h-[92vh] flex flex-col rounded-2xl bg-neutral-950/95 border border-neutral-800/90 overflow-hidden shadow-2xl"
+                className="relative w-full max-w-4xl max-h-[92vh] flex flex-col rounded-2xl bg-neutral-950 border border-neutral-800/90 overflow-hidden shadow-2xl"
               >
                 {/* Sticky Modal Header */}
                 <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-neutral-800/80 bg-neutral-950/95 shrink-0">
@@ -370,6 +380,7 @@ function WorksContent() {
                 {/* Vertical Scrollable Image Stack */}
                 <div
                   data-testid="works-modal-scroll"
+                  data-lenis-prevent
                   className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6 space-y-5"
                 >
                   {modalImages.map((imgUrl, mIdx) => (
