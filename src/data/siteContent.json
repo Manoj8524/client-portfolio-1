@@ -212,9 +212,9 @@
     },
     "featuredWatch": {
       "badge": "EXECUTIVE PORTFOLIO // SIGNATURE CASE",
-      "title": "THE ART OF HIGH HOROLOGY",
+      "title": "EMERALD CAMPAIGN VISUALS",
       "description": "Cinematic advertising and bespoke key visuals crafted for world-class luxury timepieces. Precision rendered for timeless visual impact.",
-      "image": "/extracted_assets/home/home_featured_watch.webp",
+      "image": "/extracted_assets/home/landing_featured_banner.webp",
       "cta": {
         "label": "Explore Case Study",
         "href": "/works"
@@ -222,17 +222,17 @@
     },
     "showcaseCards": [
       {
-        "tag": "01 // BRANDING",
-        "title": "Brand, website design, Development",
+        "tag": "01 // CAMPAIGN",
+        "title": "Editorial Key Visual & Brand Direction",
         "description": "Tailored for ultra-wide cinematic displays and studio creative reviews.",
-        "image": "/extracted_assets/home/home_showcase_1.webp",
+        "image": "/extracted_assets/home/landing_showcase_1.webp",
         "link": "/works?category=BRANDING"
       },
       {
-        "tag": "02 // PACKAGING",
-        "title": "Held by Hands Outdoor Boxes Packaging",
+        "tag": "02 // CONTEST & SOCIAL",
+        "title": "MIW Contest Campaign Key Art",
         "description": "Fluid 120Hz gesture navigation, instant key visual teasers, and responsive key art.",
-        "image": "/extracted_assets/home/home_showcase_2.webp",
+        "image": "/extracted_assets/home/landing_showcase_2.webp",
         "link": "/works?category=PRINT+%26+ADS"
       },
       {
@@ -244,12 +244,12 @@
       }
     ],
     "splitShowcase": {
-      "leftImage": "/extracted_assets/home/home_split_laptop.webp",
+      "leftImage": "/extracted_assets/home/landing_split_left.webp",
       "leftLink": "/works?category=PRINT+%26+ADS",
-      "leftAlt": "Devices & Mockups",
-      "rightImage": "/extracted_assets/home/home_split_mobile.webp",
+      "leftAlt": "Transit & Outdoor Campaign Branding",
+      "rightImage": "/extracted_assets/home/landing_split_right.webp",
       "rightLink": "/works?category=BRANDING",
-      "rightAlt": "R Design Mobile Projects"
+      "rightAlt": "Architectural Front Elevation & Print Branding"
     },
     "disciplines": [
       {
