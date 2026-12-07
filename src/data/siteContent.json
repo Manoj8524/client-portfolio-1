@@ -222,25 +222,25 @@
     },
     "showcaseCards": [
       {
-        "tag": "01 // CAMPAIGN",
+        "tag": "01 // BRANDING & WEB",
+        "title": "Arthy's Emerald Digital Experience",
+        "description": "Bespoke real estate web showcase, 3D visual composition, and brand storytelling.",
+        "image": "/extracted_assets/home/landing_showcase_emerald.webp",
+        "link": "/works?category=BRANDING"
+      },
+      {
+        "tag": "02 // CAMPAIGN",
         "title": "Editorial Key Visual & Brand Direction",
         "description": "Tailored for ultra-wide cinematic displays and studio creative reviews.",
         "image": "/extracted_assets/home/landing_showcase_1.webp",
         "link": "/works?category=BRANDING"
       },
       {
-        "tag": "02 // CONTEST & SOCIAL",
+        "tag": "03 // CONTEST & SOCIAL",
         "title": "MIW Contest Campaign Key Art",
         "description": "Fluid 120Hz gesture navigation, instant key visual teasers, and responsive key art.",
         "image": "/extracted_assets/home/landing_showcase_2.webp",
         "link": "/works?category=PRINT+%26+ADS"
-      },
-      {
-        "tag": "03 // LUXURY",
-        "title": "DIOR Brand, Packaging, Development",
-        "description": "High bit-depth retouching, typographical architecture, and print color matching.",
-        "image": "/extracted_assets/home/home_showcase_3.webp",
-        "link": "/works?category=BRANDING"
       }
     ],
     "splitShowcase": {
