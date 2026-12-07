@@ -80,7 +80,10 @@ export default function FilmPosterDetailPage() {
   }
 
   const mainImg = poster.main_image || poster.image;
-  const fullImg = mainImg?.startsWith('http') ? mainImg : `https://yt.jinskadamthodu.com/public${mainImg}`;
+  const fullImg =
+    mainImg?.startsWith('http') || mainImg?.startsWith('/') || mainImg?.startsWith('data:')
+      ? mainImg
+      : `https://yt.jinskadamthodu.com/public${mainImg}`;
   const additionalImages = poster.images || [];
 
   return (

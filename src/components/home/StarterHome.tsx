@@ -3,12 +3,12 @@
 import React, { useRef, useState, useEffect } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDown, ArrowUpRight } from 'lucide-react';
-import type { SiteContent, HeroPosterItem } from '@/lib/contentStore';
+import type { SiteContent, HeroPosterItem, WorkProjectItem } from '@/lib/contentStore';
 import { resolveCardRatio } from '@/lib/ratioUtils';
 import { fetchContentSection } from '@/lib/clientContent';
+import ProjectGalleryModal from '@/components/works/ProjectGalleryModal';
 import defaultContent from '@/data/siteContent.json';
 
 interface StarterHomeProps {
@@ -16,9 +16,9 @@ interface StarterHomeProps {
 }
 
 export default function StarterHome({ initialData }: StarterHomeProps) {
-  const router = useRouter();
   const [content, setContent] = useState<SiteContent>(initialData || (defaultContent as SiteContent));
   const [activeCategory, setActiveCategory] = useState<string>('BRANDING');
+  const [selectedProject, setSelectedProject] = useState<WorkProjectItem | null>(null);
   const watchRef = useRef<HTMLDivElement>(null);
   const galaxyContainerRef = useRef<HTMLDivElement>(null);
 
@@ -637,9 +637,17 @@ export default function StarterHome({ initialData }: StarterHomeProps) {
                   style={{ aspectRatio: itemRatio }}
                   className="group relative w-full overflow-hidden rounded-none border-b sm:border-r border-neutral-900/60 bg-neutral-950 block"
                 >
-                  <Link
-                    href={`/works/film-poster-design/${item.id}`}
-                    className="relative w-full h-full block overflow-hidden cursor-pointer"
+                  <div
+                    role="button"
+                    tabIndex={0}
+                    onClick={() => setSelectedProject(item)}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        setSelectedProject(item);
+                      }
+                    }}
+                    className="relative w-full h-full block overflow-hidden cursor-pointer text-left"
                   >
                     <Image
                       src={item.image}
@@ -690,13 +698,16 @@ export default function StarterHome({ initialData }: StarterHomeProps) {
                       </div>
                     </div>
                   </div>
-                </Link>
+                  </div>
               </div>
             );
           })}
           </div>
         </section>
       </div>
+
+      {/* Project Gallery Popup Modal (Vertical Scroll) */}
+      <ProjectGalleryModal project={selectedProject} onClose={() => setSelectedProject(null)} />
     </div>
   );
 }
