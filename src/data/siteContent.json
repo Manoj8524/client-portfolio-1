@@ -6,7 +6,7 @@
     "mapsUrl": "https://maps.app.goo.gl/MdPt4Z7JEARE5a34A",
     "studioEmail": "info@muthu.design",
     "studioPhone": "+91 9048 326 777",
-    "copyright": "Ã‚Â© 2026 MUTHU KEY ART & DESIGN ARCHITECTURE. ALL RIGHTS RESERVED.",
+    "copyright": "© 2026 MUTHU KEY ART & DESIGN ARCHITECTURE. ALL RIGHTS RESERVED.",
     "socials": {
       "instagram": "https://instagram.com/muthu.design",
       "behance": "https://behance.net/muthudesign",
@@ -46,7 +46,7 @@
   "home": {
     "hero": {
       "avatar": "/starter_assets/ZaApBaIfuKVadeqET6B3KEc3ZGI.png",
-      "bioHeading": "HI, I'M MUTHU Ã¢â‚¬â€ A GRAPHIC & FILM POSTER DESIGNER BASED IN INDIA, SPECIALIZING IN KEY ART & CINEMATIC VISUALS.",
+      "bioHeading": "HI, I'M MUTHU — A GRAPHIC & FILM POSTER DESIGNER BASED IN INDIA, SPECIALIZING IN KEY ART & CINEMATIC VISUALS.",
       "badges": [
         "FILM POSTER & VISUAL DESIGNER",
         "180+ OFFICIAL KEY VISUALS",
@@ -278,7 +278,7 @@
       }
     ],
     "brandsTicker": {
-      "title": "BRANDS IÃ¢â‚¬â„¢VE WORKED WITH",
+      "title": "BRANDS I’VE WORKED WITH",
       "tag": "// Trusted By Premier Studios & Visionary Brands",
       "image": "/extracted_assets/home/home_brands_ticker.webp",
       "imageHeight": 200,
@@ -365,19 +365,19 @@
     },
     "journeyMilestones": [
       {
-        "year": "2024 Ã¢â‚¬â€œ PRESENT",
+        "year": "2024 – PRESENT",
         "title": "Lead Key Art Director",
         "role": "Muthu Key Art Studio",
         "desc": "Directing master publicity campaigns, international festival posters, and theatrical key art for tier-one South Indian and national cinema."
       },
       {
-        "year": "2021 Ã¢â‚¬â€œ 2024",
+        "year": "2021 – 2024",
         "title": "Senior Film Publicity Designer",
         "role": "Premier Entertainment Studios",
         "desc": "Authored iconic first-look posters, character series, and teaser banners for critically acclaimed Malayalam & Tamil feature films."
       },
       {
-        "year": "2018 Ã¢â‚¬â€œ 2021",
+        "year": "2018 – 2021",
         "title": "Visual Concept Artist & Typographer",
         "role": "Independent Creative Consultant",
         "desc": "Specialized in customized title typography, film identity systems, and key art storyboards for upcoming directors."
@@ -1197,7 +1197,7 @@
     "headline": "LET'S CREATE SOMETHING EXTRAORDINARY.",
     "subtitle": "Available for feature film key art commissions, international festival campaigns, visual identity consulting, and executive brand design.",
     "coordinatesTitle": "Studio Coordinates",
-    "officeHours": "Monday Ã¢â‚¬â€œ Saturday // 09:30 AM Ã¢â‚¬â€œ 07:00 PM IST",
+    "officeHours": "Monday – Saturday // 09:30 AM – 07:00 PM IST",
     "formTitle": "Initiate Project Enquiry",
     "formSubtitle": "Fill out the brief coordinates below. Submissions land directly with our senior key art team.",
     "formButtonText": "Submit Project Brief",
