@@ -1839,6 +1839,122 @@
         "featured": false,
         "aspectRatio": "default",
         "objectPosition": "center"
+      },
+      {
+        "id": "print_01_paper_ad",
+        "title": "Newspaper Print Ads",
+        "category": "PRINT & ADS",
+        "year": "2026",
+        "image": "/print_ads_upload/01_paper_ad/01_01_toi_32_9x48_final.webp",
+        "gallery": [
+          "/print_ads_upload/01_paper_ad/02_65x51_dinamalar_french_window_tamil_02.webp",
+          "/print_ads_upload/01_paper_ad/03_hindu_33x47_01.webp",
+          "/print_ads_upload/01_paper_ad/04_hw_dhina_thanthi_j2.webp",
+          "/print_ads_upload/01_paper_ad/05_5bcfa7f9_8b9a_4fab_892e_97acb0024fb2.webp",
+          "/print_ads_upload/01_paper_ad/06_c0f2e5b1_3e84_4186_bf94_1a236b3b7dc6.webp",
+          "/print_ads_upload/01_paper_ad/07_whatsapp_image_2026_12_01_at_7_23_49_am.webp",
+          "/print_ads_upload/01_paper_ad/08_whatsapp_image_2026_12_10_at_12_05_38_pm.webp"
+        ],
+        "director": "Muthu Studio",
+        "client": "Newspaper Print Ads",
+        "awards": "Print & Outdoor",
+        "featured": true,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "print_02_flight_magazine",
+        "title": "In-Flight Magazine Ads",
+        "category": "PRINT & ADS",
+        "year": "2026",
+        "image": "/print_ads_upload/02_flight_magazine/01_01_prominance_aliminium_window_flight_magazine_1.webp",
+        "gallery": [
+          "/print_ads_upload/02_flight_magazine/02_02_homworks_flight_magazine_1.webp",
+          "/print_ads_upload/02_flight_magazine/03_03_screenshot_2026_12_10_at_11_36_15_am.webp",
+          "/print_ads_upload/02_flight_magazine/04_04_prominance_airindia_magazine_02.webp",
+          "/print_ads_upload/02_flight_magazine/05_05_prominance_airindia_magazine_03.webp",
+          "/print_ads_upload/02_flight_magazine/06_06_prominance_airindia_magazine_04.webp",
+          "/print_ads_upload/02_flight_magazine/07_07_whatsapp_image_2026_12_11_at_6_42_46_am_1.webp",
+          "/print_ads_upload/02_flight_magazine/08_08_whatsapp_image_2026_12_11_at_6_42_46_am.webp"
+        ],
+        "director": "Muthu Studio",
+        "client": "In-Flight Magazine Ads",
+        "awards": "Print & Outdoor",
+        "featured": true,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "print_03_hoarding",
+        "title": "Outdoor Hoardings",
+        "category": "PRINT & ADS",
+        "year": "2026",
+        "image": "/print_ads_upload/03_hoarding/01_01_homwork_20x25_01_gp.webp",
+        "gallery": [
+          "/print_ads_upload/03_hoarding/02_02_prominance_04.webp",
+          "/print_ads_upload/03_hoarding/03_prominance_02.webp"
+        ],
+        "director": "Muthu Studio",
+        "client": "Outdoor Hoardings",
+        "awards": "Print & Outdoor",
+        "featured": true,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "print_04_instore",
+        "title": "In-Store & Material Displays",
+        "category": "PRINT & ADS",
+        "year": "2026",
+        "image": "/print_ads_upload/04_instore/01_01_decking_4000x2000_01.webp",
+        "gallery": [
+          "/print_ads_upload/04_instore/02_02_sofa_8x4_01.webp",
+          "/print_ads_upload/04_instore/03_03_sofa_8x4_02.webp",
+          "/print_ads_upload/04_instore/04_hw_inhouse_material_gallery_11x6.webp",
+          "/print_ads_upload/04_instore/05_secon_floor_mg_4x7_01.webp",
+          "/print_ads_upload/04_instore/06_secon_floor_mg_5x7_01.webp"
+        ],
+        "director": "Muthu Studio",
+        "client": "In-Store & Material Displays",
+        "awards": "Print & Outdoor",
+        "featured": true,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "print_05_broucher",
+        "title": "Brochure Design",
+        "category": "PRINT & ADS",
+        "year": "2026",
+        "image": "/print_ads_upload/05_broucher/01_01_psd_2.webp",
+        "gallery": [
+          "/print_ads_upload/05_broucher/02_02_psd_4.webp",
+          "/print_ads_upload/05_broucher/03_03_psd_2_copy.webp",
+          "/print_ads_upload/05_broucher/04_04_whatsapp_image_2026_12_11_at_6_42_46_am_2_copy.webp",
+          "/print_ads_upload/05_broucher/05_05_whatsapp_image_2026_12_11_at_6_42_46_am_3.webp"
+        ],
+        "director": "Muthu Studio",
+        "client": "Brochure Design",
+        "awards": "Print & Outdoor",
+        "featured": true,
+        "aspectRatio": "default",
+        "objectPosition": "center"
+      },
+      {
+        "id": "print_06_bifold",
+        "title": "Bi-Fold Collateral",
+        "category": "PRINT & ADS",
+        "year": "2026",
+        "image": "/print_ads_upload/06_bifold/01_1.webp",
+        "gallery": [
+          "/print_ads_upload/06_bifold/02_2.webp"
+        ],
+        "director": "Muthu Studio",
+        "client": "Bi-Fold Collateral",
+        "awards": "Print & Outdoor",
+        "featured": true,
+        "aspectRatio": "default",
+        "objectPosition": "center"
       }
     ]
   },
