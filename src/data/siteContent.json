@@ -64,148 +64,212 @@
       "posterColumns": {
         "lane1": [
           {
-            "title": "New Film Poster",
-            "image": "/uploads/1795770064362_emerald_sm_post_26.jpg_1_.jpeg"
+            "image": "/sm_posts_upload/01_01_emerald_sm_post_13.webp",
+            "title": "EMERALD SM Post 13"
           },
           {
-            "image": "https://ik.imagekit.io/7yturtsdn0/jn_77c7c8b4fe_Ay--j7Fe4.webp?tr=w-2560%2Cq-80%2Cf-auto%2Cfo-center",
-            "title": "Jana Nayagan"
+            "image": "/sm_posts_upload/06_06_adhira_sm_post_04.webp",
+            "title": "Adhira sm post 04"
           },
           {
-            "image": "/extracted_assets/hero_wall_crops/crop_c0_p0.webp",
-            "title": "Joji"
+            "image": "/sm_posts_upload/11_11_emerald_sm_post_11.webp",
+            "title": "EMERALD SM Post 11"
           },
           {
-            "image": "https://ik.imagekit.io/7yturtsdn0/tt_726a32ab03_-X1prKJYmo.webp?tr=w-2560%2Cq-80%2Cf-auto%2Cfo-center",
-            "title": "Thalaivan Thalaivi"
+            "image": "/sm_posts_upload/16_16_arthy_sm_post_03.webp",
+            "title": "Arthy sm post 03"
           },
           {
-            "image": "/extracted_assets/hero_wall_crops/crop_c0_p1.webp",
-            "title": "Vijay Superum Pournamiyum"
+            "image": "/sm_posts_upload/21_21_emerald_sm_post_34.webp",
+            "title": "EMERALD SM Post 34"
           },
           {
-            "image": "/film_posters_cache/poster_187.webp",
-            "title": "Turbo"
+            "image": "/sm_posts_upload/26_26_emerald_jul_sm_post_15.webp",
+            "title": "EMERALD Jul SM Post 15"
           },
           {
-            "image": "/film_posters_cache/poster_202.webp",
-            "title": "Aasha"
+            "image": "/sm_posts_upload/31_31_emerald_sm_post_33.webp",
+            "title": "EMERALD SM Post 33"
           },
           {
-            "title": "New Film Poster",
-            "image": "/film_posters_cache/poster_187.webp"
+            "image": "/sm_posts_upload/36_37_whatsapp_image_2026_12_09_at_10_04_07_am.webp",
+            "title": "WhatsApp Image 2026 12 09 at 10.04.07 AM"
           },
           {
-            "title": "New Film Poster",
-            "image": "/film_posters_cache/poster_187.webp"
+            "image": "/sm_posts_upload/41_emerald_sm_post_16.webp",
+            "title": "EMERALD SM Post 16"
           },
           {
-            "title": "New Film Poster",
-            "image": "/film_posters_cache/poster_187.webp"
+            "image": "/sm_posts_upload/46_emerald_sm_post_23.webp",
+            "title": "EMERALD SM Post 23"
           }
         ],
         "lane2": [
           {
-            "image": "https://ik.imagekit.io/7yturtsdn0/coolie_bf653c3463_RQCWkJgl6.webp?tr=w-2560%2Cq-80%2Cf-auto%2Cfo-center",
-            "title": "Coolie"
+            "image": "/sm_posts_upload/02_02_happy_gandhi_jayanti_post_02.webp",
+            "title": "Happy Gandhi Jayanti post 02"
           },
           {
-            "image": "/extracted_assets/hero_wall_crops/crop_c1_p0.webp",
-            "title": "Victoria"
+            "image": "/sm_posts_upload/07_07_advik_sm_post_04.webp",
+            "title": "Advik sm post 04"
           },
           {
-            "image": "https://ik.imagekit.io/7yturtsdn0/jaat_5754c2af2c_sIA3w4j2vS.webp?tr=w-2560%2Cq-80%2Cf-auto%2Cfo-center",
-            "title": "Jaat"
+            "image": "/sm_posts_upload/12_12_emerald_sm_post_07.webp",
+            "title": "EMERALD SM Post 07"
           },
           {
-            "image": "/extracted_assets/hero_wall_crops/crop_c1_p1.webp",
-            "title": "Action Hero Biju"
+            "image": "/sm_posts_upload/17_17_happy_gandhi_jayanti_homeworks_01.webp",
+            "title": "Happy Gandhi Jayanti Homeworks 01"
           },
           {
-            "image": "/film_posters_cache/poster_204.webp",
-            "title": "Dhoomakethu"
+            "image": "/sm_posts_upload/22_22_emerald_sm_post_01.webp",
+            "title": "EMERALD SM Post 01"
           },
           {
-            "image": "/film_posters_cache/poster_205.webp",
-            "title": "Mela"
+            "image": "/sm_posts_upload/27_27_whatsapp_image_2026_12_09_at_10_04_41_am_1.webp",
+            "title": "WhatsApp Image 2026 12 09 at 10.04.41 AM (1)"
+          },
+          {
+            "image": "/sm_posts_upload/32_32_emerald_sm_post_29.webp",
+            "title": "EMERALD SM Post 29"
+          },
+          {
+            "image": "/sm_posts_upload/37_38_emerald_sm_post_14.webp",
+            "title": "EMERALD SM Post 14"
+          },
+          {
+            "image": "/sm_posts_upload/42_emerald_sm_post_17.webp",
+            "title": "EMERALD SM Post 17"
+          },
+          {
+            "image": "/sm_posts_upload/47_emerald_sm_post_30.webp",
+            "title": "EMERALD SM Post 30"
           }
         ],
         "lane3": [
           {
-            "image": "https://ik.imagekit.io/7yturtsdn0/Thug_Life_poster_01_a52762edbe_J1zu2bQ2F.webp?tr=w-2560%2Cq-80%2Cf-auto%2Cfo-center",
-            "title": "Thug Life"
+            "image": "/sm_posts_upload/03_03_advik_sm_post_05.webp",
+            "title": "Advik sm post 05"
           },
           {
-            "image": "https://ik.imagekit.io/7yturtsdn0/parasakthi_08a705dcb4_rXa5RNZvK.webp?tr=w-2560%2Cq-80%2Cf-auto%2Cfo-center",
-            "title": "Parasakthi"
+            "image": "/sm_posts_upload/08_08_sm_children_day_poster.webp",
+            "title": "SM Children day poster"
           },
           {
-            "image": "/extracted_assets/hero_wall_crops/crop_c2_p0.webp",
-            "title": "Thudarum"
+            "image": "/sm_posts_upload/13_13_whatsapp_image_2026_12_09_at_10_04_41_am.webp",
+            "title": "WhatsApp Image 2026 12 09 at 10.04.41 AM"
           },
           {
-            "image": "/extracted_assets/hero_wall_crops/crop_c2_p1.webp",
-            "title": "Sookshmadarshini"
+            "image": "/sm_posts_upload/18_18_arthy_sm_post_01.webp",
+            "title": "Arthy sm post 01"
           },
           {
-            "image": "/film_posters_cache/poster_207.webp",
-            "title": "Operation Ganga"
+            "image": "/sm_posts_upload/23_23_emerald_sm_post_02.webp",
+            "title": "EMERALD SM Post 02"
           },
           {
-            "image": "/film_posters_cache/poster_208.webp",
-            "title": "Rao Bahadur"
+            "image": "/sm_posts_upload/28_28_emerald_sm_post_28.webp",
+            "title": "EMERALD SM Post 28"
+          },
+          {
+            "image": "/sm_posts_upload/33_34_emerald_sm_post_31.webp",
+            "title": "EMERALD SM Post 31"
+          },
+          {
+            "image": "/sm_posts_upload/38_dhanteras_post_01.webp",
+            "title": "Dhanteras Post 01"
+          },
+          {
+            "image": "/sm_posts_upload/43_emerald_sm_post_18.webp",
+            "title": "EMERALD SM Post 18"
+          },
+          {
+            "image": "/sm_posts_upload/48_happy_gandhi_jayanti_uniceil_01.webp",
+            "title": "Happy Gandhi Jayanti uniceil 01"
           }
         ],
         "lane4": [
           {
-            "image": "https://ik.imagekit.io/7yturtsdn0/vm_ff3f97280f_zQqHV8RSz.webp?tr=w-2560%2Cq-80%2Cf-auto%2Cfo-center",
-            "title": "Vidaamuyarchi"
+            "image": "/sm_posts_upload/04_04_emerald_sm_post_27.webp",
+            "title": "EMERALD SM Post 27"
           },
           {
-            "image": "/extracted_assets/hero_wall_crops/crop_c3_p0.webp",
-            "title": "Shesham Mikeil Fathima"
+            "image": "/sm_posts_upload/09_09_adhira_sm_post_01.webp",
+            "title": "Adhira sm post 01"
           },
           {
-            "image": "/extracted_assets/hero_wall_crops/crop_c3_p1.webp",
-            "title": "Premalu"
+            "image": "/sm_posts_upload/14_14_advik_sm_post_01.webp",
+            "title": "Advik sm post 01"
           },
           {
-            "image": "/film_posters_cache/poster_211.webp",
-            "title": "Petta Rap"
+            "image": "/sm_posts_upload/19_19_emerald_sm_post_06.webp",
+            "title": "EMERALD SM Post 06"
           },
           {
-            "image": "/film_posters_cache/poster_212.webp",
-            "title": "Aavesham"
+            "image": "/sm_posts_upload/24_24_emerald_sm_post_03.webp",
+            "title": "EMERALD SM Post 03"
           },
           {
-            "image": "/film_posters_cache/poster_214.webp",
-            "title": "Bramayugam"
+            "image": "/sm_posts_upload/29_29_arthy_sm_post_02.webp",
+            "title": "Arthy sm post 02"
+          },
+          {
+            "image": "/sm_posts_upload/34_35_emerald_sm_post_21.webp",
+            "title": "EMERALD SM Post 21"
+          },
+          {
+            "image": "/sm_posts_upload/39_emerald_sm_post_12.webp",
+            "title": "EMERALD SM Post 12"
+          },
+          {
+            "image": "/sm_posts_upload/44_emerald_sm_post_19.webp",
+            "title": "EMERALD SM Post 19"
+          },
+          {
+            "image": "/sm_posts_upload/49_hop_children_s_day_post.webp",
+            "title": "HOP Children's day post"
           }
         ],
         "lane5": [
           {
-            "image": "https://ik.imagekit.io/7yturtsdn0/madharsi_d36ad71cdd_C8QbiX7zO_.webp?tr=w-2560%2Cq-80%2Cf-auto%2Cfo-center",
-            "title": "Madharasi"
+            "image": "/sm_posts_upload/05_05_advik_sm_post_03.webp",
+            "title": "Advik sm post 03"
           },
           {
-            "image": "/extracted_assets/hero_wall_crops/crop_c4_p0.webp",
-            "title": "Second Show"
+            "image": "/sm_posts_upload/10_10_emerald_sm_post_20.webp",
+            "title": "EMERALD SM Post 20"
           },
           {
-            "image": "/extracted_assets/hero_wall_crops/crop_c4_p1.webp",
-            "title": "Rao Bahadur"
+            "image": "/sm_posts_upload/15_15_whatsapp_image_2026_12_09_at_10_03_36_am.webp",
+            "title": "WhatsApp Image 2026 12 09 at 10.03.36 AM"
           },
           {
-            "image": "/film_posters_cache/poster_215.webp",
-            "title": "The Goat Life"
+            "image": "/sm_posts_upload/20_20_emerald_sm_post_09.webp",
+            "title": "EMERALD SM Post 09"
           },
           {
-            "image": "/film_posters_cache/poster_216.webp",
-            "title": "Manjummel Boys"
+            "image": "/sm_posts_upload/25_25_uniceil_01.webp",
+            "title": "Uniceil 01"
           },
           {
-            "image": "/film_posters_cache/poster_217.webp",
-            "title": "King of Kotha"
+            "image": "/sm_posts_upload/30_30_open_today_post_01.webp",
+            "title": "open today post 01"
+          },
+          {
+            "image": "/sm_posts_upload/35_36_emerald_sm_post_32.webp",
+            "title": "EMERALD SM Post 32"
+          },
+          {
+            "image": "/sm_posts_upload/40_emerald_sm_post_15.webp",
+            "title": "EMERALD SM Post 15"
+          },
+          {
+            "image": "/sm_posts_upload/45_emerald_sm_post_22.webp",
+            "title": "EMERALD SM Post 22"
+          },
+          {
+            "image": "/sm_posts_upload/50_uniceil_02.webp",
+            "title": "Uniceil 02"
           }
         ]
       }
