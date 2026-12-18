@@ -78,8 +78,8 @@ export default function Footer() {
   return (
     <footer className="w-full bg-black text-white border-t border-neutral-900/80 pt-16 pb-12 font-ppmori selection:bg-[#fec52d] selection:text-black">
       <div className="max-w-7xl mx-auto px-6 sm:px-10 md:px-16">
-        {/* 4 Column Layout */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12 mb-16">
+        {/* 3 Column Layout */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-10 lg:gap-12 mb-16">
           {/* Column 1: Quick Links */}
           <div className="space-y-5">
             <h3 className="text-base sm:text-lg font-medium text-[#fec52d] tracking-wide">
@@ -96,76 +96,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 2: Follow Us */}
-          <div className="space-y-5">
-            <h3 className="text-base sm:text-lg font-medium text-[#fec52d] tracking-wide">
-              Follow Us
-            </h3>
-            <ul className="space-y-3 text-sm text-neutral-300">
-              {siteSettings?.socials?.facebook && (
-                <li>
-                  <a
-                    href={siteSettings.socials.facebook}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-[#fec52d] transition-colors"
-                  >
-                    Facebook
-                  </a>
-                </li>
-              )}
-              {siteSettings?.socials?.youtube && (
-                <li>
-                  <a
-                    href={siteSettings.socials.youtube}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-[#fec52d] transition-colors"
-                  >
-                    YouTube
-                  </a>
-                </li>
-              )}
-              {siteSettings?.socials?.instagram && (
-                <li>
-                  <a
-                    href={siteSettings.socials.instagram}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-[#fec52d] transition-colors"
-                  >
-                    Instagram
-                  </a>
-                </li>
-              )}
-              {siteSettings?.socials?.behance && (
-                <li>
-                  <a
-                    href={siteSettings.socials.behance}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-[#fec52d] transition-colors"
-                  >
-                    Behance
-                  </a>
-                </li>
-              )}
-              {siteSettings?.socials?.linkedin && (
-                <li>
-                  <a
-                    href={siteSettings.socials.linkedin}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="hover:text-[#fec52d] transition-colors"
-                  >
-                    LinkedIn
-                  </a>
-                </li>
-              )}
-            </ul>
-          </div>
-
-          {/* Column 3: Contact Us Coordinates */}
+          {/* Column 2: Contact Us Coordinates */}
           <div className="space-y-5">
             <h3 className="text-base sm:text-lg font-medium text-[#fec52d] tracking-wide">
               Contact Us
