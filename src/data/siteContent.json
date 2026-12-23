@@ -2,10 +2,10 @@
   "siteSettings": {
     "brandName": "MUTHU",
     "statusPill": "",
-    "studioCoordinates": "Ln-1, Kutty Sahib Layout Rd, near Model Engineering College, Thrikkakara, Edappally, Kochi, 682021",
-    "mapsUrl": "https://maps.app.goo.gl/MdPt4Z7JEARE5a34A",
-    "studioEmail": "info@muthu.design",
-    "studioPhone": "+91 9048 326 777",
+    "studioCoordinates": "",
+    "mapsUrl": "",
+    "studioEmail": "dmuthuvel3@gmail.com",
+    "studioPhone": "7397630567",
     "copyright": "© 2026 MUTHU KEY ART & DESIGN ARCHITECTURE. ALL RIGHTS RESERVED.",
     "socials": {
       "instagram": "https://instagram.com/muthu.design",
@@ -2059,10 +2059,6 @@
       {
         "label": "Contact Us",
         "href": "/contact"
-      },
-      {
-        "label": "Privacy Policy",
-        "href": "/privacy-policy"
       }
     ]
   }

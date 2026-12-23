@@ -98,6 +98,7 @@ async function handleSectionUpdate(
           revalidatePath('/about', 'page');
         } else if (section === 'contact') {
           revalidatePath('/contact', 'page');
+          revalidatePath('/', 'layout');
         }
       } catch (revErr) {
         console.warn('Revalidation warning:', revErr);

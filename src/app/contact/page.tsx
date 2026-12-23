@@ -2,7 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Phone, MapPin, Send, CheckCircle2, Clock, Sparkles } from 'lucide-react';
+import { Mail, Phone, Send, CheckCircle2, Clock, Sparkles } from 'lucide-react';
 import initialContent from '@/data/siteContent.json';
 import { fetchContentSection } from '@/lib/clientContent';
 
@@ -41,23 +41,16 @@ export default function ContactPage() {
     {
       icon: Mail,
       title: contact?.cards?.emailTitle || 'Email Us',
-      content: siteSettings?.studioEmail || 'info@muthu.design',
-      link: `mailto:${siteSettings?.studioEmail || 'info@muthu.design'}`,
+      content: siteSettings?.studioEmail || 'dmuthuvel3@gmail.com',
+      link: `mailto:${siteSettings?.studioEmail || 'dmuthuvel3@gmail.com'}`,
       subtitle: contact?.cards?.emailSubtitle || 'Typically responds within 24 hours',
     },
     {
       icon: Phone,
       title: contact?.cards?.phoneTitle || 'Call Us',
-      content: siteSettings?.studioPhone || '+91 9048 326 777',
-      link: `tel:${siteSettings?.studioPhone?.replace(/\s+/g, '') || ''}`,
+      content: siteSettings?.studioPhone || '7397630567',
+      link: `tel:${siteSettings?.studioPhone?.replace(/\s+/g, '') || '7397630567'}`,
       subtitle: contact?.cards?.phoneSubtitle || 'Direct studio line',
-    },
-    {
-      icon: MapPin,
-      title: contact?.cards?.locationTitle || 'Studio Coordinates',
-      content: siteSettings?.studioCoordinates || 'Ln-1, Kutty Sahib Layout Rd, Kochi',
-      link: siteSettings?.mapsUrl || '#',
-      subtitle: contact?.cards?.locationSubtitle || 'By appointment only',
     },
   ];
 
@@ -144,8 +137,6 @@ export default function ContactPage() {
                   <a
                     key={idx}
                     href={info.link}
-                    target={info.icon === MapPin ? '_blank' : undefined}
-                    rel={info.icon === MapPin ? 'noopener noreferrer' : undefined}
                     className="p-6 rounded-2xl bg-neutral-950/80 border border-neutral-900 hover:border-neutral-700 transition-all duration-300 flex items-start gap-5 group"
                   >
                     <div className="w-12 h-12 rounded-xl bg-neutral-900 border border-neutral-800 flex items-center justify-center text-[#fec52d] group-hover:scale-110 transition-transform shrink-0">

@@ -198,7 +198,7 @@ export default function AdminPage() {
               : activeTab === 'about'
                 ? { about: content.about }
                 : activeTab === 'contact'
-                  ? { contact: content.contact }
+                  ? { contact: content.contact, siteSettings: content.siteSettings }
                   : content;
 
       const res = await fetch(endpoint, {
@@ -720,40 +720,6 @@ export default function AdminPage() {
                       setContent({
                         ...content,
                         siteSettings: { ...content.siteSettings, studioPhone: e.target.value },
-                      })
-                    }
-                    className="w-full px-4 py-3 rounded-xl bg-neutral-900 border border-neutral-800 text-white text-sm focus:border-[#fec52d] focus:outline-none"
-                  />
-                </div>
-
-                <div className="md:col-span-2">
-                  <label className="block text-xs font-mono uppercase tracking-wider text-neutral-400 mb-2">
-                    Studio Coordinates / Address
-                  </label>
-                  <input
-                    type="text"
-                    value={content.siteSettings.studioCoordinates}
-                    onChange={(e) =>
-                      setContent({
-                        ...content,
-                        siteSettings: { ...content.siteSettings, studioCoordinates: e.target.value },
-                      })
-                    }
-                    className="w-full px-4 py-3 rounded-xl bg-neutral-900 border border-neutral-800 text-white text-sm focus:border-[#fec52d] focus:outline-none"
-                  />
-                </div>
-
-                <div className="md:col-span-2">
-                  <label className="block text-xs font-mono uppercase tracking-wider text-neutral-400 mb-2">
-                    Google Maps Link URL
-                  </label>
-                  <input
-                    type="text"
-                    value={content.siteSettings.mapsUrl}
-                    onChange={(e) =>
-                      setContent({
-                        ...content,
-                        siteSettings: { ...content.siteSettings, mapsUrl: e.target.value },
                       })
                     }
                     className="w-full px-4 py-3 rounded-xl bg-neutral-900 border border-neutral-800 text-white text-sm focus:border-[#fec52d] focus:outline-none"
@@ -4245,19 +4211,54 @@ export default function AdminPage() {
                 </div>
               </div>
 
-              {/* Left Column: Coordinates Title & Cards */}
+              {/* Left Column: Direct Contact Details & Cards */}
               <div className="p-6 rounded-2xl bg-neutral-950 border border-neutral-800 flex flex-col gap-4">
                 <h3 className="font-horas text-xl uppercase tracking-wider text-white">
-                  Left Column: Studio Coordinates Cards
+                  Direct Contact Details &amp; Cards
                 </h3>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                  <div className="md:col-span-2">
+                  <div>
                     <label className="block text-xs font-mono uppercase tracking-wider text-neutral-400 mb-1">
-                      Coordinates Section Title
+                      Studio Email Address
+                    </label>
+                    <input
+                      type="email"
+                      value={content.siteSettings.studioEmail || ''}
+                      onChange={(e) =>
+                        setContent({
+                          ...content,
+                          siteSettings: { ...content.siteSettings, studioEmail: e.target.value },
+                        })
+                      }
+                      className="w-full px-4 py-2.5 rounded-xl bg-neutral-900 border border-neutral-800 text-white text-sm focus:border-[#fec52d] focus:outline-none"
+                      placeholder="dmuthuvel3@gmail.com"
+                    />
+                  </div>
+                  <div>
+                    <label className="block text-xs font-mono uppercase tracking-wider text-neutral-400 mb-1">
+                      Studio Phone Number
                     </label>
                     <input
                       type="text"
-                      value={content.contact.coordinatesTitle || 'Studio Coordinates'}
+                      value={content.siteSettings.studioPhone || ''}
+                      onChange={(e) =>
+                        setContent({
+                          ...content,
+                          siteSettings: { ...content.siteSettings, studioPhone: e.target.value },
+                        })
+                      }
+                      className="w-full px-4 py-2.5 rounded-xl bg-neutral-900 border border-neutral-800 text-white text-sm focus:border-[#fec52d] focus:outline-none"
+                      placeholder="7397630567"
+                    />
+                  </div>
+
+                  <div className="md:col-span-2">
+                    <label className="block text-xs font-mono uppercase tracking-wider text-neutral-400 mb-1">
+                      Contact Section Title
+                    </label>
+                    <input
+                      type="text"
+                      value={content.contact.coordinatesTitle || 'Direct Contact'}
                       onChange={(e) =>
                         setContent({
                           ...content,
@@ -4360,53 +4361,6 @@ export default function AdminPage() {
                       }
                       className="w-full px-4 py-2 rounded-xl bg-neutral-900 border border-neutral-800 text-white text-xs"
                       placeholder="Direct studio line"
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-xs font-mono uppercase tracking-wider text-neutral-400 mb-1">
-                      Location Card Title
-                    </label>
-                    <input
-                      type="text"
-                      value={content.contact.cards?.locationTitle || ''}
-                      onChange={(e) =>
-                        setContent({
-                          ...content,
-                          contact: {
-                            ...content.contact,
-                            cards: {
-                              ...content.contact.cards,
-                              locationTitle: e.target.value,
-                            },
-                          },
-                        })
-                      }
-                      className="w-full px-4 py-2 rounded-xl bg-neutral-900 border border-neutral-800 text-white text-xs"
-                      placeholder="Studio Coordinates"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-xs font-mono uppercase tracking-wider text-neutral-400 mb-1">
-                      Location Subtitle
-                    </label>
-                    <input
-                      type="text"
-                      value={content.contact.cards?.locationSubtitle || ''}
-                      onChange={(e) =>
-                        setContent({
-                          ...content,
-                          contact: {
-                            ...content.contact,
-                            cards: {
-                              ...content.contact.cards,
-                              locationSubtitle: e.target.value,
-                            },
-                          },
-                        })
-                      }
-                      className="w-full px-4 py-2 rounded-xl bg-neutral-900 border border-neutral-800 text-white text-xs"
-                      placeholder="By appointment only"
                     />
                   </div>
                 </div>

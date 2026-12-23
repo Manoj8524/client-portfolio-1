@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { Mail, Phone, MapPin, CheckCircle2 } from 'lucide-react';
+import { Mail, Phone, CheckCircle2 } from 'lucide-react';
 import initialContent from '@/data/siteContent.json';
 import { fetchContentSection, subscribeSiteContent } from '@/lib/clientContent';
 
@@ -86,7 +86,9 @@ export default function Footer() {
               Quick Links
             </h3>
             <ul className="space-y-3 text-sm text-neutral-300">
-              {footer?.quickLinks?.map((lnk) => (
+              {footer?.quickLinks
+                ?.filter((lnk) => lnk.href !== '/privacy-policy' && lnk.label.toLowerCase() !== 'privacy policy')
+                .map((lnk) => (
                 <li key={lnk.label}>
                   <Link href={lnk.href} className="hover:text-[#fec52d] transition-colors">
                     {lnk.label}
@@ -96,41 +98,29 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Column 2: Contact Us Coordinates */}
+          {/* Column 2: Contact Us */}
           <div className="space-y-5">
             <h3 className="text-base sm:text-lg font-medium text-[#fec52d] tracking-wide">
               Contact Us
             </h3>
             <div className="space-y-4 text-sm text-neutral-300">
               <a
-                href={siteSettings?.mapsUrl || '#'}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex items-start gap-3 group"
-              >
-                <MapPin className="w-5 h-5 text-neutral-500 group-hover:text-[#fec52d] shrink-0 mt-0.5 transition-colors" />
-                <span className="group-hover:text-white transition-colors leading-relaxed">
-                  {siteSettings?.studioCoordinates}
-                </span>
-              </a>
-
-              <a
-                href={`mailto:${siteSettings?.studioEmail || 'info@muthu.design'}`}
+                href={`mailto:${siteSettings?.studioEmail || 'dmuthuvel3@gmail.com'}`}
                 className="flex items-center gap-3 group"
               >
                 <Mail className="w-5 h-5 text-neutral-500 group-hover:text-[#fec52d] shrink-0 transition-colors" />
                 <span className="group-hover:text-[#fec52d] transition-colors">
-                  {siteSettings?.studioEmail}
+                  {siteSettings?.studioEmail || 'dmuthuvel3@gmail.com'}
                 </span>
               </a>
 
               <a
-                href={`tel:${siteSettings?.studioPhone?.replace(/\s+/g, '') || ''}`}
+                href={`tel:${siteSettings?.studioPhone?.replace(/\s+/g, '') || '7397630567'}`}
                 className="flex items-center gap-3 group"
               >
                 <Phone className="w-5 h-5 text-neutral-500 group-hover:text-[#fec52d] shrink-0 transition-colors" />
                 <span className="group-hover:text-[#fec52d] transition-colors">
-                  {siteSettings?.studioPhone}
+                  {siteSettings?.studioPhone || '7397630567'}
                 </span>
               </a>
             </div>
@@ -176,9 +166,6 @@ export default function Footer() {
         <div className="pt-8 border-t border-neutral-900/80 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs font-mono text-neutral-500">
           <p>{siteSettings?.copyright || '© 2026 MUTHU. ALL RIGHTS RESERVED.'}</p>
           <div className="flex items-center gap-6">
-            <Link href="/privacy-policy" className="hover:text-neutral-300 transition-colors">
-              Privacy Policy
-            </Link>
             <Link href="/contact" className="hover:text-neutral-300 transition-colors">
               Contact Us
             </Link>

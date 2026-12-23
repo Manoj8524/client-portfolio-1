@@ -46,7 +46,7 @@ export default function ProjectGalleryModal({ project, onClose }: ProjectGallery
           >
             <div
               onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-4xl max-h-[92vh] flex flex-col rounded-2xl bg-neutral-950 border border-neutral-800/90 overflow-hidden shadow-2xl"
+              className="relative w-full max-w-5xl max-h-[92vh] flex flex-col rounded-2xl bg-neutral-950 border border-neutral-800/90 overflow-hidden shadow-2xl"
             >
               {/* Sticky Modal Header */}
               <div className="flex items-center justify-between gap-4 px-5 py-4 border-b border-neutral-800/80 bg-neutral-950 shrink-0">
@@ -78,19 +78,19 @@ export default function ProjectGalleryModal({ project, onClose }: ProjectGallery
               <div
                 data-testid="works-modal-scroll"
                 data-lenis-prevent
-                className="flex-1 overflow-y-auto overscroll-contain p-4 sm:p-6 space-y-5"
+                className="flex-1 overflow-y-auto overscroll-contain p-3 sm:p-6 space-y-5"
               >
                 {modalImages.map((imgUrl, mIdx) => (
                   <div
                     key={`${imgUrl}-${mIdx}`}
-                    className="relative w-full rounded-xl overflow-hidden bg-black/70 border border-neutral-800/70 flex flex-col items-center"
+                    className="w-fit max-w-full mx-auto rounded-xl overflow-hidden bg-black/80 border border-neutral-800/80 shadow-lg"
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       src={imgUrl}
                       alt={`${project.title} - ${mIdx + 1}`}
                       loading={mIdx === 0 ? 'eager' : 'lazy'}
-                      className="w-full h-auto max-h-[80vh] object-contain select-none"
+                      className="block w-auto max-w-full max-h-[82vh] h-auto object-contain select-none"
                     />
                   </div>
                 ))}

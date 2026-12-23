@@ -651,7 +651,10 @@ export async function updateSiteContentSection(
     case 'about':
       return updateSiteContent({ about: payload.about });
     case 'contact':
-      return updateSiteContent({ contact: payload.contact });
+      return updateSiteContent({
+        contact: payload.contact,
+        ...(payload.siteSettings ? { siteSettings: payload.siteSettings } : {}),
+      });
     default:
       return updateSiteContent(payload);
   }
